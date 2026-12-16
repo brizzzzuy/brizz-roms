@@ -124,5 +124,6 @@
 
     <!-- Motion & polish (loader, scroll reveal, parallax, counters) -->
     <script src="{% static 'js/enhance.js' %}" defer></script>
+{% if page_data %}{{ page_data|json_script:"page-data" }}{% endif %}
 </body>
 </html>
