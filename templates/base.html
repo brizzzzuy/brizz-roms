@@ -4,65 +4,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% block meta_description %}BrizZ — Custom HyperOS/AOSP ROM builds, Magisk modules, and Android customization.{% endblock %}">
+    <meta name="description" content="{% block meta_description %}BrizZ — Custom HyperOS & AOSP ROM builds, Magisk modules, and Android customization, tuned for performance.{% endblock %}">
+    <meta name="theme-color" content="#0c0b0d">
+
     <title>{% block title %}BrizZ{% endblock %}</title>
 
-    <!-- Google Fonts -->
+    <!-- Social / OpenGraph -->
+    <meta property="og:title" content="BrizZ — Custom Android ROMs & Tweaks">
+    <meta property="og:description" content="Debloated HyperOS builds, daily-driver stable, tuned for performance.">
+    <meta property="og:type" content="website">
+
+    <!-- Font: Outfit — single restrained grotesk, display + body -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- Global stylesheet -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
     <!-- Page-specific stylesheets -->
     {% block extra_css %}{% endblock %}
+
+    <!-- Motion & polish layer (loads last so it can enhance page styles) -->
+    <link rel="stylesheet" href="{% static 'css/enhance.css' %}">
 </head>
 <body>
-    <header class="navbar">
+    <!-- Skip link (keyboard accessibility) -->
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- Custom trailing cursor (desktop, fine-pointer only) -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+        <span class="cursor-dot"></span>
+        <span class="cursor-ring"></span>
+    </div>
+
+    <!-- Live HUD readout (cursor / scroll / time) -->
+    <aside class="hud" id="hud" aria-hidden="true">
+        <span>CRSR <b id="hudX">000</b>·<b id="hudY">000</b></span>
+        <span>SCRL <b id="hudS">0</b>%</span>
+        <span>TIME <b id="hudT">0.0</b>s</span>
+    </aside>
+
+    <!-- Cinematic intro loader -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <span class="loader-mark">BrizZ</span>
+            <span class="loader-count"><span id="loaderNum">0</span><span class="loader-pct">%</span></span>
+        </div>
+        <div class="loader-bar"><span id="loaderFill"></span></div>
+    </div>
+
+    <header class="navbar" id="navbar">
         <a href="{% url 'core:home' %}" class="logo">BrizZ</a>
-        <nav aria-label="Main navigation">
-            <ul class="nav-links">
-                <li><a href="{% url 'core:home' %}"          class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
-                <li><a href="{% url 'devices:device_list' %}" class="{% if 'devices' in request.path %}active{% endif %}">Devices</a></li>
-                <li><a href="{% url 'tweaks:tweak_list' %}"  class="{% if 'tweaks' in request.path %}active{% endif %}">Tweaks</a></li>
-                <li><a href="{% url 'blog:post_list' %}"     class="{% if 'blog' in request.path %}active{% endif %}">Blog</a></li>
-                <li><a href="{% url 'core:about_page' %}"    class="{% if 'about' in request.path %}active{% endif %}">About</a></li>
+        <nav class="nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'core:home' %}"           class="{% if request.path == '/' %}active{% endif %}"><span class="nav-idx">01</span> Home</a></li>
+                <li><a href="{% url 'devices:device_list' %}" class="{% if 'devices' in request.path %}active{% endif %}"><span class="nav-idx">02</span> Devices</a></li>
+                <li><a href="{% url 'tweaks:tweak_list' %}"   class="{% if 'tweaks' in request.path %}active{% endif %}"><span class="nav-idx">03</span> Tweaks</a></li>
+                <li><a href="{% url 'blog:post_list' %}"      class="{% if 'blog' in request.path %}active{% endif %}"><span class="nav-idx">04</span> Blog</a></li>
+                <li><a href="{% url 'core:about_page' %}"     class="{% if 'about' in request.path %}active{% endif %}"><span class="nav-idx">05</span> About</a></li>
             </ul>
         </nav>
-        <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-            <div class="bar"></div>
+        <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
             <div class="bar"></div>
             <div class="bar"></div>
         </button>
     </header>
 
-    <main>
+    <main id="main">
         {% block content %}{% endblock %}
     </main>
 
     <footer class="site-footer">
-        <p>&copy; {% now "Y" %} BrizZ Team &mdash; Custom Android ROMs &amp; Tweaks</p>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="{% url 'core:home' %}" class="footer-logo">BrizZ</a>
+                <p class="footer-tag">Custom HyperOS &amp; AOSP builds, tuned for the people who actually flash them.</p>
+            </div>
+            <nav class="footer-col" aria-label="Footer navigation">
+                <span class="footer-h">Explore</span>
+                <a href="{% url 'devices:device_list' %}">Devices</a>
+                <a href="{% url 'tweaks:tweak_list' %}">Tweaks</a>
+                <a href="{% url 'blog:post_list' %}">Blog</a>
+                <a href="{% url 'core:about_page' %}">About</a>
+            </nav>
+            <div class="footer-col">
+                <span class="footer-h">Project</span>
+                <p>Built &amp; maintained by Brizz's Team.</p>
+                <p>Daily-driver tested before every release.</p>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>&copy; {% now "Y" %} BrizZ Team</p>
+            <p class="footer-note">Flash at your own risk · Always back up first</p>
+        </div>
     </footer>
 
     <script>
+        // Mobile nav toggle (full-screen overlay)
         const hamburger = document.querySelector('.hamburger');
-        const navLinks  = document.querySelector('.nav-links');
+        const navLinks  = document.getElementById('navLinks');
 
         hamburger.addEventListener('click', () => {
             const isOpen = navLinks.classList.toggle('active');
             hamburger.classList.toggle('active');
+            document.body.classList.toggle('nav-open', isOpen);
             hamburger.setAttribute('aria-expanded', isOpen);
         });
 
-        // Close mobile nav when a link is clicked
         navLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('active');
                 hamburger.classList.remove('active');
+                document.body.classList.remove('nav-open');
                 hamburger.setAttribute('aria-expanded', 'false');
             });
         });
     </script>
+
+    <!-- Motion & polish (loader, scroll reveal, parallax, counters) -->
+    <script src="{% static 'js/enhance.js' %}" defer></script>
+{% if page_data %}{{ page_data|json_script:"page-data" }}{% endif %}
 </body>
 </html>

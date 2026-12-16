@@ -1,48 +1,101 @@
-{% extends 'base.html' %}
+{% extends "ports/base.html" %}
 {% load static %}
-
-{% block title %}Home | BrizZ{% endblock %}
-
-{% block content %}
-<section class="hero">
-    <span class="hero-badge">HyperOS · AOSP · Tweaks</span>
-    <h1 class="hero-title">Reconsider<br><span class="gradient-text">Your Experience</span></h1>
-    <p class="hero-lede">Debloated HyperOS builds, daily-driver stable, tuned for performance.</p>
-    <p class="tagline">Curated by <strong>Brizz's Team</strong></p>
-    <div class="cta-buttons">
-        <a href="{% url 'devices:device_list' %}" class="btn btn-primary">Browse ROMs</a>
-        <a href="{% url 'tweaks:tweak_list' %}" class="btn">Explore Tweaks</a>
+{% block main %}
+<main class="home">
+  <section class="sequence" aria-labelledby="title">
+    <div class="hero">
+      <div class="art">
+        <div class="surface" aria-hidden="true">
+          <canvas class="drawing"></canvas>
+          <canvas class="film" hidden></canvas>
+        </div>
+        <button class="gesture" type="button" hidden aria-describedby="instructions" aria-label="Flick to open rotor">
+          <span class="cue">
+            <svg viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M7 12 2 17l5 5M2 17h14m35-5 5 5-5 5m5-5H42"/>
+              <circle cx="29" cy="17" r="11"/>
+            </svg>
+            <span>Flick to open</span>
+          </span>
+        </button>
+        <span id="instructions" class="sr-only">Drag sideways, tap or press Enter or Space to turn the blades over.</span>
+      </div>
+      <div class="headline">
+        <h1 id="title" aria-label="Your phone, reconsidered."><span class="line" aria-hidden="true">Your phone,</span> <span class="line" aria-hidden="true">reconsidered.</span></h1>
+        <div class="lede">
+          <p>Debloated HyperOS builds and AOSP ROMs for Xiaomi. Daily-driver stable, integrity-fixed, and genuinely tuned for performance. No half-baked zips.</p>
+          <div class="actions"><a class="solid" href="{% url 'devices:device_list' %}"><span>Browse ROMs</span></a><a class="link" href="{% url 'tweaks:tweak_list' %}">Explore tweaks</a></div>
+        </div>
+      </div>
+      <div class="passage">
+        <p>We build on HyperOS and AOSP, then strip what slows them down.</p>
+        <p>What’s left is a phone that feels faster, keeps your banking apps happy, and gets out of your way.</p>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="features">
-    <div class="features-inner">
-        <article class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Tuned for Speed</h3>
-            <p>Debloated, overlay-fixed, and optimized. You get a ROM that actually feels faster.</p>
+  <section class="paper" aria-label="Our builds">
+    <div class="reasons-layout">
+      <div class="rotor-print" aria-hidden="true"><canvas width="900" height="900"></canvas></div>
+      <div class="reasons">
+        <article class="reason">
+          <h2>Actually tested</h2>
+          <p>Every release gets daily-driver use before it lands here. We flash our own builds first.</p>
         </article>
-        <article class="feature-card">
-            <div class="feature-icon">📸</div>
-            <h3>Camera that Works</h3>
-            <p>Leica Camera 6 integrated on supported builds. Stock-level quality, unlocked features.</p>
+        <article class="reason">
+          <h2>Tuned for speed</h2>
+          <p>Debloated, overlay-fixed, and optimized. A ROM that actually feels faster, not just a fresh wallpaper.</p>
         </article>
-        <article class="feature-card">
-            <div class="feature-icon">🔒</div>
-            <h3>Root & Integrity</h3>
-            <p>SukiSU / KernelSU ready. Integrity-fixed so banking apps keep working.</p>
+        <article class="reason">
+          <h2>Camera that works</h2>
+          <p>Leica Camera 6 integrated on supported builds. Stock-level quality with the features unlocked.</p>
         </article>
-        <article class="feature-card">
-            <div class="feature-icon">🧪</div>
-            <h3>Actually Tested</h3>
-            <p>Every release gets daily-driver use before it lands here. No half-baked zips.</p>
+        <article class="reason">
+          <h2>Root and integrity</h2>
+          <p>SukiSU / KernelSU ready, integrity-fixed, so Play Integrity holds and banking apps keep working.</p>
         </article>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="cta-band">
-    <h2>New to flashing?</h2>
-    <p>Start with the install guide — bootloader unlock, custom recovery, and step-by-step flashing.</p>
-    <a href="{% url 'blog:post_list' %}" class="btn btn-primary">Read the Blog</a>
-</section>
+  <div class="bench">
+    <section class="devices" id="devices" aria-labelledby="device-title">
+      <h2 id="device-title">Supported devices</h2>
+      {% for d in page_data.devices %}
+      <article class="device">
+        <h3>
+          <button class="model" aria-expanded="true" aria-controls="{{ d.codename }}" disabled>
+            <span class="name">{{ d.name }}</span>
+            <small><span class="sr-only">Codename </span>{{ d.codename }}</small>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="specs" id="{{ d.codename }}">
+          <dl>
+            {% if d.latest_version %}<div><dt>Build</dt><dd>{{ d.latest_version }}</dd></div>{% endif %}
+            {% if d.maintainer %}<div><dt>Maintainer</dt><dd>{{ d.maintainer }}</dd></div>{% endif %}
+            {% if d.size %}<div><dt>Size</dt><dd>{{ d.size }}</dd></div>{% endif %}
+          </dl>
+        </div>
+      </article>
+      {% endfor %}
+      <a class="solid" href="{% url 'devices:device_list' %}"><span>Browse ROMs</span></a>
+    </section>
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">New to flashing?</h2>
+      <div class="how">
+        <div>
+          <p>Start with the guide, not the guesswork. Written so a first-timer can follow along without bricking anything.</p>
+          <a class="solid" href="{% if guide_post %}{% url 'blog:post_detail' guide_post.slug %}{% else %}{% url 'blog:post_list' %}{% endif %}"><span>Read the guide</span></a>
+        </div>
+        <ol>
+          <li>Unlock the bootloader</li>
+          <li>Install a custom recovery</li>
+          <li>Flash the ROM, step by step</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
 {% endblock %}
+{% block scene_src %}{% static 'ports/home.js' %}{% endblock %}

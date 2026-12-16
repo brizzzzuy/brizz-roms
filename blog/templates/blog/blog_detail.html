@@ -1,27 +1,37 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}{{ post.title }} - BrizZ Blog{% endblock %}
-
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% extends "ports/base.html" %}
+{% load static ports_tags %}
+{% block title %}{{ post.title }} | BrizZ Blog{% endblock %}
+{% block description %}{{ post.content|striptags|truncatewords:28 }}{% endblock %}
+{% block main %}
+<main class="post">
+  <div class="hero">
+    <div class="art">
+      <div class="surface" data-transfer="proof-{{ post.slug }}" aria-hidden="true">
+        <canvas class="drawing"></canvas>
+        <canvas class="film" hidden></canvas>
+      </div>
+      <button type="button" class="gesture" hidden aria-describedby="instructions">
+        <span class="cue">
+          <svg viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M7 12 2 17l5 5M2 17h14m35-5 5 5-5 5m5-5H42"/>
+            <circle cx="29" cy="17" r="11"/>
+          </svg>
+          <span class="wide-copy">Pull to peel</span><span class="compact-copy">Tap to peel</span>
+        </span>
+      </button>
+      <span id="instructions" class="sr-only">Pull the corner sideways or press Enter or Space to peel the proof. Repeat to turn it back over.</span>
+      <span class="sr-only" role="status"></span>
+    </div>
+    <div class="headline">
+      <h1 id="post-title" aria-label="{{ post.title }}">{% for line in post.title|title_lines %}{% if not forloop.first %} {% endif %}<span class="line" aria-hidden="true">{{ line }}</span>{% endfor %}</h1>
+      {% if page_data.post.author %}<p class="byline">By {{ page_data.post.author }}</p>{% endif %}
+    </div>
+  </div>
+  <article class="paper" aria-labelledby="post-title">
+    <div class="prose">
+      {{ post.content|linebreaks }}
+    </div>
+  </article>
+</main>
 {% endblock %}
-
-{% block content %}
-<div class="blog-container">
-    <article class="post-detail-content">
-        <h1>{{ post.title }}</h1>
-        <p class="post-list-meta">
-            By {{ post.author.username }} on {{ post.created_on|date:"F d, Y" }}
-        </p>
-
-        {% if post.featured_image %}
-            <div class="post-detail-header">
-                <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
-            </div>
-        {% endif %}
-
-        {{ post.content }}
-    </article>
-</div>
-{% endblock %}
+{% block scene_src %}{% static 'ports/blog/post/scene.js' %}{% endblock %}

@@ -22,10 +22,12 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('core.urls')),
-    path('devices/', include('devices.urls')),
-    path('blog/', include('blog.urls')),
-    path('tweaks/', include('tweaks.urls')),
+    path('ports/', include([
+        path('', include('core.urls')),
+        path('devices/', include('devices.urls')),
+        path('blog/', include('blog.urls')),
+        path('tweaks/', include('tweaks.urls')),
+    ])),
 ]
 
 if settings.DEBUG:

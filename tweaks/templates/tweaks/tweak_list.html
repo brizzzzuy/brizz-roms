@@ -1,34 +1,48 @@
-{% extends 'base.html' %}
+{% extends "ports/base.html" %}
 {% load static %}
-
-{% block title %}Tweaks & Modules - BrizZ{% endblock %}
-
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/tweaks.css' %}">
-{% endblock %}
-
-{% block content %}
-<div class="tweaks-container">
-    <div class="tweaks-header">
-        <h1>Tweaks & Magisk Modules</h1>
-        <p class="subtitle">Enhance your device with our collection of curated modules.</p>
+{% block title %}Tweaks &amp; Magisk Modules | BrizZ{% endblock %}
+{% block description %}Magisk modules and standalone APKs from BrizZ: camera ports, fixes and tuning for Xiaomi phones.{% endblock %}
+{% block main %}
+<main class="tweaks">
+  <div class="hero">
+    <div class="art">
+      <div class="surface" aria-hidden="true">
+        <canvas class="drawing"></canvas>
+        <canvas class="film" hidden></canvas>
+      </div>
+      <button type="button" class="gesture" hidden aria-describedby="instructions">
+        <span class="cue">
+          <svg viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M7 12 2 17l5 5M2 17h14m35-5 5 5-5 5m5-5H42"/>
+            <circle cx="29" cy="17" r="11"/>
+          </svg>
+          <span class="wide-copy">Press to wind</span><span class="compact-copy">Tap to wind</span>
+        </span>
+      </button>
+      <span id="instructions" class="sr-only">Hold a cam and release to bend the spring. Use arrow keys to choose a tweak, then Enter or Space to wind and release.</span>
+      <span class="sr-only" role="status"></span>
     </div>
-
-    <div class="tweak-grid">
-        {% for tweak in tweaks %}
-            <div class="tweak-card">
-                {% if tweak.icon_image %}
-                <div class="tweak-icon-container">
-                    <img src="{{ tweak.icon_image.url }}" alt="{{ tweak.name }} icon" class="tweak-icon">
-                </div>
-                {% endif %}
-                <h2>{{ tweak.name }}</h2>
-                <p>{{ tweak.description }}</p>
-                <a href="{{ tweak.download_link }}" class="btn-download" target="_blank" rel="noopener noreferrer">Download</a>
-            </div>
-        {% empty %}
-            <p class="empty-state" style="grid-column: 1 / -1;">No tweaks have been added yet. Check back soon!</p>
+    <div class="headline">
+      <h1 aria-label="Tweaks &amp; Magisk Modules"><span class="line" aria-hidden="true">Tweaks &amp;</span> <span class="line" aria-hidden="true">Magisk</span> <span class="line" aria-hidden="true">Modules</span></h1>
+    </div>
+  </div>
+  <section class="paper" aria-label="Tweaks and modules">
+    <div class="records">
+      <p class="empty-copy" role="status"{% if page_data.tweaks %} hidden{% endif %}>No tweaks or modules available.</p>
+      <div class="rows">
+        {% for t in page_data.tweaks %}
+        <article class="record" id="{{ t.name|slugify }}">
+          <div class="tweak-copy">
+            <h2><a class="title-link" href="#{{ t.name|slugify }}"><span>{{ t.name }}</span></a></h2>
+            {% if t.description %}<p class="notes">{{ t.description }}</p>{% endif %}
+          </div>
+          {% if t.download_link %}<a class="solid" href="{{ t.download_link }}" aria-label="Download {{ t.name }}"><span>Download</span></a>{% else %}<span class="solid" role="link" aria-disabled="true" aria-label="Download {{ t.name }}, not available yet"><span>Download</span></span>{% endif %}
+        </article>
         {% endfor %}
+      </div>
     </div>
-</div>
+    <div class="impression" aria-hidden="true"><canvas width="960" height="824"></canvas></div>
+  </section>
+</main>
 {% endblock %}
+{% block scene_src %}{% static 'ports/tweaks/scene.js' %}{% endblock %}

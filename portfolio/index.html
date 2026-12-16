@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brizz, from Tashkent</title>
+<meta name="description" content="I'm brizz, a student in Tashkent. I take phones apart in software, build the tools I want to use, and play too much CS2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23131316' d='M20 0 38 10V30L20 40 2 30V10Z'/%3E%3Cpath fill='white' d='M10 10H30V14L18 25H30V30H10V26L22 15H10Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #131316;
+  --graphite: #2f3037;
+  --quiet: #5b5c62;
+  --silver: #a4a5ab;
+  --ceramic: #e7e7ea;
+  --white: #fff;
+  --pad: clamp(1.125rem, 4.2vw, 6.5rem);
+  --head: clamp(4.75rem, 10.6svh, 7.5rem);
+  --space: clamp(5rem, 10vw, 12rem);
+  --ease: cubic-bezier(.42,0,.3,1);
+  --cut: clamp(5rem, 17svh, 14rem);
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
+body {
+  background: var(--ink); color: var(--ceramic);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-optical-sizing: auto; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--silver); color: var(--ink) }
+h1,h2,h3 { font-weight: 740; line-height: .96; letter-spacing: -.04em; text-wrap: balance }
+p { text-wrap: pretty }
+a { color: inherit; text-decoration: none }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer }
+a,button { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px solid var(--white); outline-offset: 5px }
+.paper :focus-visible,.devices :focus-visible { outline-color: var(--ink) }
+[hidden] { display: none !important }
+.sr,.drawn h1 {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+header,footer,.summary,.actions,nav,footer ul {
+  display: flex; align-items: center; justify-content: space-between;
+}
+header { min-height: var(--head); padding-inline: var(--pad); gap: 1rem }
+.brand {
+  font-size: clamp(1.85rem,2.55vw,3.5rem); font-weight: 800;
+  letter-spacing: -.04em; line-height: 1; display: inline-flex; align-items: center; min-height: 44px;
+}
+.brand span { display: inline-block; transition: transform .42s var(--ease) }
+.brand:is(:hover,:focus-visible) span { transform: rotateY(180deg) rotateX(180deg) }
+nav,footer ul { list-style: none; gap: clamp(1.5rem,3vw,4rem); font-weight: 500 }
+.text-link, .solid, .flash { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap }
+.text-link { position: relative; width: fit-content; transition: translate .4s var(--ease) }
+.text-link:is(:hover,:focus-visible) { translate: 0 -.13em }
+.text-link::after,.flash span::after {
+  content: ""; position: absolute; inset: calc(50% + .8em) 0 auto; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: 100% 50%;
+  transition: transform .38s var(--ease);
+}
+.text-link:is(:hover,:focus-visible,[aria-current]), .flash:is(:hover,:focus-visible) { color: var(--white) }
+.text-link:is(:hover,:focus-visible,[aria-current])::after,.actions .text-link::after,
+footer .text-link::after,.flash span::after { transform: scaleX(1); transform-origin: 0 50% }
+.actions .text-link, .flash { font-weight: 580 }
+.actions .text-link:is(:hover,:focus-visible)::after,footer .text-link:is(:hover,:focus-visible)::after,
+.text-link[aria-current]:hover::after,.flash:is(:hover,:focus-visible) span::after {
+  animation: retrace .64s cubic-bezier(.7,0,.25,1);
+}
+@keyframes retrace {
+  0% { transform: scaleX(1); transform-origin: right }
+  48% { transform: scaleX(0); transform-origin: right }
+  49% { transform: scaleX(0); transform-origin: left }
+  100% { transform: scaleX(1); transform-origin: left }
+}
+.solid {
+  background: var(--ceramic); color: var(--ink); justify-content: center;
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 52px; padding: .85rem 1.65rem; font-weight: 650; border-radius: .32rem;
+  transition: transform .21s var(--ease);
+}
+.solid,.flash {
+  translate: var(--mx,0px) var(--my,0px);
+  transition: translate .34s var(--ease), transform .2s var(--ease);
+}
+.solid::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; background: var(--white);
+  clip-path: circle(0 at var(--pull,50%) 50%); transition: clip-path .48s var(--ease);
+}
+.solid:is(:hover,:focus-visible)::before { clip-path: circle(145% at var(--pull,50%) 50%) }
+.solid:active,.flash:active { transform: scale(.94) }
+
+/* The opening shot uses the art box for framing and pointer input. */
+#hero { position: relative }
+.stage {
+  display: flex; flex-direction: column;
+  min-height: calc(100vh - var(--head)); min-height: calc(100svh - var(--head));
+}
+.live .stage { position: sticky; top: 0 }
+.live #hero::after { display: block; content: ""; height: 148svh }
+.art {
+  position: relative; isolation: isolate; flex: 1 0 auto;
+  min-height: min(29rem,48vw); overflow: clip; touch-action: pan-y pinch-zoom;
+}
+.art.over { cursor: pointer }
+.art.over:active { cursor: grabbing }
+h1 { position: absolute; left: var(--pad); top: 12%; font-size: min(13vw,19svh); line-height: .91 }
+h1 span { display: block }
+h1 span:nth-child(2) { margin-left: .65em }
+.flash {
+  position: absolute; z-index: 1; right: var(--pad); top: 5%;
+  gap: .7em; font-size: clamp(1rem,1.4vw,1.4rem); letter-spacing: -.02em;
+  background: var(--ink); border-radius: .25rem; padding: .55rem .4rem; margin-right: -.4rem;
+}
+.flash span { position: relative }
+.flash svg { width: 1.62em; height: 1.62em; overflow: visible; transition: transform .72s var(--ease) }
+.flash[aria-pressed=true] svg { transform: rotateX(180deg) rotateZ(60deg) }
+.flash path { transition: translate .42s var(--ease) }
+.flash:is(:hover,:focus-visible) path:first-child { translate: 0 -5px }
+.flash:is(:hover,:focus-visible) path:nth-child(2) { translate: -2px 1px }
+.flash:is(:hover,:focus-visible) path:last-child { translate: 2px 1px }
+.flash:active path { translate: 0 }
+.summary {
+  flex-wrap: wrap; gap: 1.5rem 3rem; padding: clamp(1.35rem,3.4svh,3.5rem) var(--pad) clamp(2rem,5svh,5rem);
+}
+.summary p { font-size: clamp(1.0625rem,1.36vw,1.375rem); max-width: 48ch; line-height: 1.38; flex: 1 1 21rem }
+.actions { gap: clamp(1.5rem,2.7vw,3.5rem); flex: none }
+
+/* One sheet passes behind the pins. On narrow screens a short copy of
+   its leading edge masks scrolling text beneath the moving relief. */
+body { isolation: isolate }
+.guard,.field { position: fixed; inset: 0; pointer-events: none }
+.paper,.devices { background: #f4f4f6 }
+.paper,.guide { position: relative }
+.paper::before,.guide::before {
+  content: ""; position: absolute; inset: -1px 0 auto; height: var(--cut); pointer-events: none;
+  clip-path: var(--rim,inset(100%)); background: var(--ink);
+}
+.guide::before { background: #f4f4f6 }
+.guard { display: none; z-index: 1 }
+.field { z-index: 2; width: 100%; height: 100% }
+header,.stage { position: relative; z-index: 3 }
+.summary { opacity: calc(1 - var(--fold,0)); transform: translateY(calc(var(--fold,0) * 2rem)) }
+.flash { opacity: calc(1 - var(--flash,0)) }
+.folded .summary,.closing .flash { pointer-events: none }
+.summary:has(:focus-visible),.flash:focus-visible { opacity: 1; transform: none; background: var(--ink); pointer-events: auto }
+.paper,.devices,.guide {
+  padding: 0 51vw 0 var(--pad);
+  overflow-wrap: anywhere;
+}
+.paper,.devices { color: var(--ink) }
+.paper,.guide { padding-top: calc(var(--cut) + 2rem) }
+.devices { padding-block: var(--space) calc(var(--space) * .88) }
+.guide { padding-bottom: calc(var(--space) * .6) }
+#hero { scroll-margin-top: var(--head) }
+.me { margin-block: var(--space); scroll-margin-top: 10svh }
+.paper .text-link:is(:hover,:focus-visible) { color: var(--ink) }
+.statement {
+  font-weight: 560; letter-spacing: -.026em; line-height: 1.075;
+  font-size: clamp(2rem,4.35vw,6.5rem); max-width: 14em;
+}
+.me h2,.tested h2,.devices h2,.guide h2 {
+  font-size: clamp(3rem,7.18vw,12rem); line-height: .96; font-weight: 720;
+  font-stretch: 96%; letter-spacing: -.023em; word-spacing: .035em; margin-left: -.04em;
+}
+.me h2,.devices h2 { margin-bottom: clamp(2rem,3.8vw,5rem) }
+.me p,.details p,.guide ul,.model dl {
+  font-size: clamp(1.0625rem,1.42vw,1.6rem); line-height: 1.42; max-width: 47ch;
+}
+.me p,.details p { color: var(--graphite) }
+.me p + p { margin-top: 1em }
+.facts,.model dl {
+  display: grid; grid-template-columns: max-content minmax(0,1fr);
+  gap: .38em clamp(1.25rem,2.5vw,3rem); font-size: clamp(1rem,1.2vw,1.35rem);
+  max-width: 55ch;
+}
+.facts { margin-top: clamp(1.75rem,3vw,3rem); font-variant-numeric: tabular-nums }
+.facts :is(dt,dd) {
+  opacity: calc(.6 + .4 * var(--reveal,1));
+  transform: translateY(calc((1 - var(--reveal,1)) * .58em));
+}
+.facts dd:focus-within { opacity: 1; transform: none }
+dt { color: var(--quiet) }
+dd { font-weight: 560 }
+.facts .text-link { min-height: 0; white-space: normal; text-decoration: underline; text-underline-offset: .22em }
+.tested p,.guide p {
+  font-size: clamp(1.45rem,2.45vw,3.75rem); line-height: 1.16;
+  letter-spacing: -.03em; margin: clamp(1.5rem,3vw,3.5rem) 0 clamp(3rem,5.6vw,6rem);
+  max-width: 26ch;
+}
+.details article,.model,.guide li { position: relative; padding-block: clamp(2rem,3vw,5rem) }
+.details h2,.model h3 {
+  font-size: clamp(2rem,4.08vw,6.5rem); letter-spacing: -.022em; font-stretch: 93%;
+  font-weight: 670; margin-bottom: 1.1rem; line-height: 1;
+}
+.details h2 { font-size: clamp(2rem,3.72vw,5.8rem) }
+.model h3 a { display: inline-block; padding-inline-end: .16em }
+.model a::after {
+  content: ""; display: inline-block; width: .44em; height: .44em; margin: 0 0 .22em .21em;
+  background: currentColor; clip-path: polygon(0 0,100% 0,100% 100%,84% 100%,84% 27%,12% 100%,0 88%,73% 16%,0 16%);
+  transition: transform .4s var(--ease);
+}
+.model a:is(:hover,:focus-visible)::after { transform: translate(.13em,-.13em) }
+.model a:active::after { transform: scale(.88) }
+.model dl { font-variant-numeric: tabular-nums }
+.devices .solid { margin-top: 2rem; color: var(--white); background: var(--ink) }
+.devices .solid::before { background: var(--graphite) }
+
+/* The generated articles keep their reading order. Only the enhanced
+   version shares one grid cell and has a scroll runway behind the page. */
+.paged { padding-top: 0 }
+.paged .work-wrap::after { content: ""; display: block; height: calc(var(--steps) * 100svh) }
+.paged .work-list {
+  position: sticky; top: 0; height: 100dvh; display: grid;
+  grid-template-columns: minmax(0,1fr); grid-template-rows: 1fr auto auto 1fr;
+}
+.paged #supported {
+  grid-row: 2;
+  --reveal: min(1,calc(var(--turn,1) * 2.4));
+  color: var(--quiet); font-size: clamp(1.125rem,1.6vw,2rem); font-weight: 560;
+  letter-spacing: -.018em; line-height: 1.15; word-spacing: normal;
+  margin: 0 0 clamp(1.25rem,3.8svh,4rem);
+}
+.paged .model {
+  grid-area: 3 / 1; padding: 0; align-self: start;
+  opacity: 0; pointer-events: none;
+}
+.paged .model.current { opacity: 1; pointer-events: inherit }
+.paged .model:not(.current) { user-select: none }
+.paged .model::before,.paged .model::after { content: none }
+.paged .model h3 {
+  font-size: min(6.45vw,12svh,10.5rem); line-height: .96;
+  letter-spacing: -.043em; font-weight: 740; margin: 0 0 clamp(1.5rem,5svh,5rem) -.04em;
+}
+.paged .model dl {
+  max-width: none; font-size: clamp(1.0625rem,1.48vw,1.625rem);
+  line-height: 1.32; gap: 0;
+}
+.paged .model :is(dt,dd) {
+  --row: clamp(0,calc((var(--turn,1) - var(--delay,0)) * 1.5),1);
+  border-top: 1px solid #13131636; padding-block: .72em;
+  opacity: var(--row);
+  transform: translateY(calc((1 - var(--row)) * .82em));
+}
+.paged .model dt { padding-right: clamp(1.5rem,3vw,4rem) }
+.paged .model dd { text-wrap: pretty }
+.live .devices:not(.paged) .model {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: min(43vw,60svh);
+}
+.guide ul { list-style: none; max-width: 42ch }
+.guide li { padding-block: 1.2em }
+.guide .solid { margin-top: 2.5rem }
+
+/* The left edge lifts first. The diagonal clears as the ridge reaches
+   the opposite side of the field. The row itself stays in place. */
+.paged .model h3 { --reveal: min(1,calc(var(--turn,1) * 1.55)) }
+.statement,.me h2,.tested h2,.devices h2,.guide h2,footer .brand,.details h2,.model h3 {
+  --rise: calc(1 - var(--reveal,1));
+  --arc: calc(4 * var(--rise) * var(--reveal,1));
+  --lip: calc(100% + .23em - var(--rise) * (100% + .46em));
+  clip-path: polygon(-.25em -.23em,calc(100% + .5em) -.23em,
+    calc(100% + .5em) calc(var(--lip) - var(--arc) * .5em),
+    -.25em calc(var(--lip) + var(--arc) * .5em));
+  transform-origin: left bottom;
+  transform: translate(calc(var(--press,0) * min(.24em,2.2vw)),calc(var(--rise) * .52em - var(--arc) * .13em))
+    rotate(calc(var(--arc) * 1.8deg)) rotateX(calc(var(--rise) * 38deg))
+    scaleX(calc(1 - var(--rise) * .065));
+}
+footer .brand:focus-visible,.model:focus-within h3 { clip-path: none; --rise: 0 }
+.details article::before,.model::before,.guide li::before,
+.details article::after,.model::after,.guide li::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: currentColor;
+  opacity: .22; transform-origin: left; transform: scaleX(var(--reveal,1));
+}
+.details article::after,.model::after,.guide li::after {
+  opacity: 1; transform: scaleX(min(1,calc(var(--press,0) * 1.67))) scaleY(calc(1 + var(--press,0)));
+}
+.details p,.model dl {
+  transform: translateX(calc(var(--press,0) * var(--press,0) * .34em));
+}
+.guide li { transition: color .46s var(--ease); color: var(--silver) }
+.guide li.pressed { color: var(--white) }
+footer .text-link[data-glyph] {
+  translate: 0 calc((1 - var(--reveal,1)) * .9em - var(--press,0) * .32em);
+  transition: none;
+}
+footer .text-link:focus-visible { --reveal: 1 !important }
+footer {
+  padding: 0 var(--pad) clamp(2rem,5vw,7rem); gap: 1rem; flex-wrap: wrap;
+  min-height: 100svh; align-content: space-between;
+}
+.landing { flex: 1 0 100%; height: 72svh }
+footer .brand { font-size: clamp(4rem,10vw,13rem); line-height: .9 }
+footer ul { align-self: flex-end; flex-wrap: wrap }
+
+@media (max-width: 800px) {
+  :root { --head: 4.25rem; --pad: clamp(1rem,5vw,2.25rem); --dock: min(30svh,64vw) }
+  header { gap: .5rem; flex-wrap: wrap }
+  .brand { font-size: 1.6rem }
+  nav { gap: clamp(.65rem,3.2vw,1.5rem); font-size: .875rem }
+  .art { min-height: min(103vw,27rem) }
+  .flash { font-size: 1rem; gap: .45rem; top: 3.5% }
+  h1 { top: 20%; font-size: 14vw }
+  .summary { flex-direction: column; align-items: flex-start; padding-block: 1.25rem max(1.5rem,env(safe-area-inset-bottom)); gap: 1.2rem }
+  .summary p { flex: none; font-size: 1rem; max-width: 52ch }
+  .actions { flex-wrap: wrap; gap: .4rem clamp(1.25rem,6vw,2rem) }
+  .solid { min-height: 48px; padding-inline: 1.25rem }
+  .live .guard {
+    display: block; bottom: auto; height: var(--dock); opacity: 0;
+    background: var(--ink); mask-image: linear-gradient(var(--ink) 83%,transparent 91%);
+  }
+  .guard::before {
+    content: ""; position: absolute; inset: 0; background: #f4f4f6;
+    clip-path: var(--paper,inset(100%));
+  }
+  .live .guard.cover { opacity: 1; pointer-events: auto; touch-action: pan-y pinch-zoom; clip-path: inset(0 0 9%) }
+  .paper,.devices,.guide { padding-inline: var(--pad) }
+  .me h2,.tested h2,.devices h2,.guide h2 { font-size: 13.8vw }
+  .statement { font-size: clamp(2rem,8.6vw,3.8rem) }
+  .details h2,.model h3 { font-size: clamp(2.1rem,9.7vw,4rem) }
+  .tested p,.guide p { font-size: clamp(1.35rem,5.6vw,2rem) }
+  .model dl,.facts { column-gap: 1.25rem }
+  .devices .solid { margin-top: 1.6rem }
+  .guide { padding-bottom: calc(var(--dock) * .75) }
+  @media (prefers-reduced-motion: no-preference) {
+    .live .guide { padding-bottom: calc(var(--dock) * .75 + 23svh) }
+  }
+  footer { min-height: 59svh; align-content: flex-start }
+  .landing { height: 32svh }
+  footer ul { width: 100%; justify-content: flex-start }
+  .live :is(#me,.model a,.facts a,.devices a,.guide a) { scroll-margin-top: calc(var(--dock) + 1.5rem) }
+  .live #work { scroll-margin-top: calc(var(--dock) + 1.5rem - var(--space)) }
+  .live #work.paged { scroll-margin-top: 0 }
+  .paged .work-list { grid-template-rows: 5fr auto auto 1fr }
+  .paged #supported { font-size: 1rem; margin-bottom: 1.6svh }
+  .paged .model h3 { font-size: min(11.4vw,6.9svh); margin-bottom: 2.8svh }
+  .paged .model dl { font-size: clamp(1rem,2.1svh,1.25rem) }
+  .paged .model :is(dt,dd) { padding-block: .55em }
+  .paged .model dt { padding-right: 1.15rem }
+  .live .devices:not(.paged) .model { padding-top: calc(var(--dock) + 1rem) }
+  .live #now { scroll-margin-top: calc(var(--dock) - var(--cut)) }
+}
+@media (max-width: 360px) {
+  header { justify-content: center; gap: 0 1rem }
+  nav { width: 100% }
+  .actions { font-size: .9375rem; gap: .75rem }
+  .solid { padding-inline: .95rem }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .live .stage { position: relative }
+  .live #hero::after { display: none }
+}
+@media (max-height: 700px) {
+  .paged .model dl { font-size: 1rem; line-height: 1.25 }
+  .paged .model :is(dt,dd) { padding-block: .38em }
+  .paged .model h3 { margin-bottom: 2.4svh }
+  .paged #supported { margin-bottom: 1.6svh }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important; animation: none !important; translate: none !important }
+  *,.model a::after { transform: none !important }
+  .statement,.me h2,.tested h2,.devices h2,.guide h2,footer .brand,.details h2,.model h3 { clip-path: none }
+  .facts :is(dt,dd) { opacity: 1 }
+  :is(.details article,.model,.guide li)::after,.text-link::after { opacity: 0 }
+  :is(.details article,.model,.guide li).pressed::after,.text-link:hover::after,.actions .text-link::after,footer .text-link::after { opacity: 1 }
+  .live .stage { position: relative }
+  .live #hero::after { display: none }
+}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div aria-hidden="true" class="guard"></div>
+<header>
+  <a href="#hero" class="brand" aria-label="brizz, back to top">briz<span>z</span></a>
+  <nav aria-label="Main">
+    <a class="text-link" href="#me">About</a>
+    <a class="text-link" href="#work">Work</a>
+    <a class="text-link" href="#now">Now</a>
+    <a class="text-link" href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section id="hero" aria-labelledby="headline">
+    <div class="stage">
+      <div class="art">
+        <!-- content:hero-title --><h1 id="headline"><span>Break</span> <span>to see how</span> <span>it works.</span></h1><!-- /content:hero-title -->
+        <button class="flash" type="button" hidden aria-pressed="false" aria-describedby="relief">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16 2 29 9 16 16 3 9Z"/>
+            <path d="M3 12 15 18.5V30L3 23.5Z" opacity=".72"/>
+            <path d="M17 18.5 29 12V23.5L17 30Z" opacity=".4"/>
+          </svg>
+          <span>Tap to flash</span>
+        </button>
+        <span class="sr" role="status" id="relief">A spiral crater of white porcelain pins. Press to turn them over.</span>
+      </div>
+      <div class="summary">
+        <!-- content:hero-intro --><p>Student in Tashkent. I take apart the software on my phone, build the tools I want to use myself, and play more CS2 than I should.</p>
+        <div class="actions">
+          <a class="solid" href="#work">See what I make</a>
+          <a class="text-link" href="https://t.me/brezyck">Telegram</a>
+        </div><!-- /content:hero-intro -->
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="about" aria-labelledby="testing">
+    <!-- content:statement --><p class="statement">I build the thing I need. A system for a phone Xiaomi stopped updating, an app that tells me when to stop queuing, and this site to put it on.</p><!-- /content:statement -->
+    <article class="me" id="me" aria-labelledby="me-title">
+      <h2 id="me-title">About me</h2>
+      <div>
+        <!-- content:about --><p>I’m a computer science student in Tashkent. I want to know what’s underneath: what a phone runs before Android, why a ROM feels slow, why I always lose the third game of the night.</p>
+        <p>Most of my projects start as my own problem. Xiaomi dropped updates for the 13 Lite, so I port newer systems to it. Tilt kept costing me FACEIT games, so I wrote gonext, then a study to check it’s right. Berloga, my Telegram channel, is where people follow along.</p>
+        <dl class="facts">
+          <dt>Based in</dt><dd>Tashkent, Uzbekistan</dd>
+          <dt>Studying</dt><dd>Computer science</dd>
+          <dt>Into</dt><dd>Android internals, firmware, Python, the web</dd>
+          <dt>Daily phone</dt><dd>Galaxy S25 Ultra</dd>
+          <dt>Porting for</dt><dd>Xiaomi 13 Lite (ziyi)</dd>
+          <dt>Off the clock</dt><dd>CS2 on FACEIT</dd>
+          <dt>Channel</dt><dd><a class="text-link" href="https://t.me/brezyck">Berloga on Telegram</a></dd>
+        </dl><!-- /content:about -->
+      </div>
+    </article>
+    <article class="tested">
+      <!-- content:use-it-first --><h2 id="testing">I use it first</h2>
+      <p>Every build, tool and page here runs on my own phone or PC before anyone else touches it.</p><!-- /content:use-it-first -->
+    </article>
+    <div class="skills-wrap">
+    <div class="details">
+      <!-- content:skills --><article data-glyph="@phone"><h2>Phones and firmware</h2><p>System ports between Xiaomi, Nothing and ColorOS, UEFI bring-up, root, Play Integrity, debloating that doesn't break anything.</p></article>
+      <article data-glyph="py"><h2>Tools in Python</h2><p>Small programs that answer one question well, like gonext, which reads your FACEIT matches and says whether to queue again.</p></article>
+      <article data-glyph="@bars"><h2>Data</h2><p>Collecting thousands of matches into SQLite and testing an idea properly instead of trusting a feeling.</p></article>
+      <article data-glyph="&lt;/&gt;"><h2>The web</h2><p>Django sites and Three.js scenes, including brizz.uz and this page.</p></article><!-- /content:skills -->
+    </div>
+    </div>
+  </section>
+  <section id="work" data-glyph="work" class="devices" aria-labelledby="supported">
+    <div class="work-wrap">
+      <div class="work-list">
+      <h2 id="supported">Selected work</h2>
+      <!-- content:projects --><article class="model" data-glyph="go" data-scene="gonext">
+        <h3><a href="https://gonext.brizzy.hackclub.app">gonext</a></h3>
+        <dl><dt>What</dt><dd>Tells CS2 players when to stop queuing</dd><dt>How</dt><dd>FACEIT stats, sessions, tilt rules</dd><dt>Built with</dt><dd>Python</dd></dl>
+      </article>
+      <article class="model" data-glyph="tilt" data-scene="tilt">
+        <h3><a href="https://github.com/brizzzzuy/cs-faceit-tilt-research">Tilt research</a></h3>
+        <dl><dt>Asks</dt><dd>Do loss streaks really make you lose?</dd><dt>Data</dt><dd>FACEIT matches, EU and NA</dd><dt>Status</dt><dd>Analysis in progress</dd></dl>
+      </article>
+      <article class="model" data-glyph="UEFI" data-scene="mu-silicium">
+        <h3><a href="https://github.com/brizzzzuy/mu-silicium-ziyi">Mu-Silicium for ziyi</a></h3>
+        <dl><dt>What</dt><dd>UEFI firmware on the Xiaomi 13 Lite</dd><dt>Works</dt><dd>Boot menu, buttons, USB storage</dd><dt>Built with</dt><dd>C, Project Silicium</dd></dl>
+      </article>
+      <article class="model" data-glyph="h." data-scene="hakios">
+        <h3><a href="https://github.com/brizzzzuy/hakios-uefi">HakiOS UEFI</a></h3>
+        <dl><dt>What</dt><dd>The firmware HakiOS phones start with</dd><dt>Change</dt><dd>Boots an XNU kernel, own boot screens</dd><dt>Built with</dt><dd>C, Mu-Silicium</dd></dl>
+      </article>
+      <article class="model" data-glyph="ziyi" data-scene="hyperos">
+        <h3><a href="https://github.com/brizzzzuy/ziyi-hyperos-ports">HyperOS for ziyi</a></h3>
+        <dl><dt>Phone</dt><dd>Xiaomi 13 Lite</dd><dt>Releases</dt><dd>5 builds, Android 15 and 16</dd><dt>Pipeline</dt><dd>WSL, product-only, brick-safe</dd></dl>
+      </article>
+      <article class="model" data-glyph="N" data-scene="nothing-os">
+        <h3><a href="https://t.me/brezyck">Nothing OS port</a></h3>
+        <dl><dt>What</dt><dd>Nothing OS 4.1 running on the Xiaomi 13 Lite</dd><dt>Also</dt><dd>A cloud builder for any Xiaomi, Redmi or POCO</dd><dt>How</dt><dd>GitHub Actions, no PC until you flash</dd></dl>
+      </article>
+      <article class="model" data-glyph="C" data-scene="coloros">
+        <h3><a href="https://t.me/brezyck">ColorOS 16 port</a></h3>
+        <dl><dt>What</dt><dd>ColorOS from the OnePlus Ace 3 on the Xiaomi 13 Lite</dd><dt>Method</dt><dd>Same image port as Nothing OS</dd><dt>Status</dt><dd>Boots on the phone</dd><dt>Before</dt><dd>My first try never booted</dd></dl>
+      </article>
+      <article class="model" data-glyph="su" data-scene="magisk">
+        <h3><a href="https://github.com/brizzzzuy/ziyi-hyperos-ports">Magisk modules</a></h3>
+        <dl><dt>Includes</dt><dd>Signature-verification disabler</dd><dt>And</dt><dd>Theme-reset permission fix</dd></dl>
+      </article>
+      <article class="model" data-glyph="bio" data-scene="discord">
+        <h3><a href="https://t.me/brezyck">Discord Activity</a></h3>
+        <dl><dt>What</dt><dd>An exteraGram plugin that shows what you play or listen to on Discord in your Telegram bio</dd><dt>How</dt><dd>Reads your presence through Lanyard, no Discord token</dd><dt>Then</dt><dd>Puts your normal bio back when you stop</dd></dl>
+      </article><!-- /content:projects -->
+      </div>
+    </div>
+    <a class="solid" href="https://github.com/brizzzzuy">See everything on GitHub</a>
+  </section>
+  <section class="guide" id="now" data-glyph="now">
+    <h2>Right now</h2>
+    <div class="guide-body">
+      <!-- content:now --><p>What's on my desk this month.</p>
+      <ul>
+        <li data-glyph="C16">ColorOS 16 on the Xiaomi 13 Lite. It boots, now the bugs.</li>
+        <li data-glyph="tilt">The tilt study. The data is in, the analysis is next.</li>
+        <li data-glyph=".uz">A new brizz.uz with a 3D scene on every page.</li>
+        <li data-glyph="hi">This site.</li>
+      </ul>
+      <a class="solid" href="https://github.com/brizzzzuy">Follow along on GitHub</a><!-- /content:now -->
+    </div>
+  </section>
+</main>
+<footer id="contact" data-glyph="brizz">
+  <div class="landing" aria-hidden="true"></div>
+  <a class="brand" href="#hero" aria-label="brizz, back to top">briz<span>z</span></a>
+  <!-- content:contact --><ul><li><a class="text-link" href="https://t.me/brezyck" data-glyph="tg">Telegram</a></li><li><a class="text-link" href="https://github.com/brizzzzuy" data-glyph="gh">GitHub</a></li><li><a class="text-link" href="/ports/" data-glyph=".uz">brizz.uz/ports</a></li></ul><!-- /content:contact -->
+</footer>
+<script src="boards.js?v=5978bc2d"></script>
+<script src="motion.js?v=12d97ea9"></script>
+<script type="module">
+const art = document.querySelector('.art');
+const hero = document.querySelector('#hero');
+const flash = document.querySelector('.flash');
+const relief = document.querySelector('#relief');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const narrow = matchMedia('(max-width: 800px)');
+const clamp = (x, lo=0, hi=1) => Math.min(hi, Math.max(lo,x));
+const mix = (a,b,k) => a+(b-a)*k;
+function smooth(a,b,x) {
+  const t=clamp((x-a)/(b-a));
+  return t*t*(3-2*t);
+}
+const clock = () => performance.now()*.001;
+const impressions=createImpressions(smooth);
+const {read:readJourney,advanceRows,projects}=createJourney({hero,art,smooth,mix,clamp,request:invalidate,motion});
+
+// Two faces of the same bed. The white one has three swept ridges and a rolled lip.
+function bowl(x,z) {
+  const r=Math.min(1,Math.hypot(x,z)), a=Math.atan2(z,x);
+  const curl=3*a+10*r+1.3*r*r;
+  return -.377*(1-r*r)**1.72 + r*(1-r)*(.228*Math.sin(curl)+.063*Math.cos(2*curl))
+         + .032*Math.sin(9.4*r)*r*r;
+}
+function crown(x,z) {
+  const r2=Math.min(1,x*x+z*z);
+  return .278*(1-r2)**1.58 + .014*Math.sin(9*r2)*(1-r2);
+}
+
+// Four horizons let the raking light carry the crater shadow around with it.
+// The convex reverse only needs its normal.
+function horizon(x,z,h,d,ux,uz) {
+  let shade=0;
+  for (let t=d*1.8;t<1.35;t*=1.65) {
+    const a=x+ux*t,b=z+uz*t;
+    if (a*a+b*b>1) break;
+    shade=Math.max(shade,(bowl(a,b)-h)/t);
+  }
+  return smooth(.24,.85,shade);
+}
+function field(pitch) {
+  const step=pitch*Math.sqrt(.75), d=pitch*.6;
+  const data=[],light=[],normal=[],shadow=[],timing=[],sector=[];
+  let hint=0, nearest=Infinity;
+  // Near rows first, so the depth buffer can reject the long hidden stems.
+  for (let row=Math.floor(1/step); row>=-1/step; row--) {
+    const z=row*step;
+    for (let col=-Math.ceil(1/pitch); col<=1/pitch; col++) {
+      const x=(col+(row&1)*.5)*pitch, r=Math.hypot(x,z);
+      if (r>1) continue;
+      const dist=(x-.64)**2+(z+.567)**2;
+      if (dist<nearest) { hint=data.length+3; nearest=dist; }
+      const hash=Math.sin(row*33.2+col*27.91)*1725.31, seed=hash-Math.floor(hash);
+      const a=bowl(x,z), angle=Math.atan2(z,x);
+      // The six cuts follow the lattice. Slide each block a little across
+      // its radius so the opening winds in the direction of the spiral.
+      const sixth=Math.PI/3;
+      const slide=(Math.floor(angle/sixth)+.5)*sixth+.42;
+      sector.push(Math.cos(slide),Math.sin(slide));
+      const foot=-.46+.391*smooth(.58,1,r);
+      data.push(x,z,seed,0);
+      light.push(a,crown(x,z),foot,r);
+      for (const shape of [bowl,crown]) {
+        normal.push((shape(x+d,z)-shape(x-d,z))/(2*d),(shape(x,z+d)-shape(x,z-d))/(2*d));
+      }
+      shadow.push(horizon(x,z,a,d,1,0),horizon(x,z,a,d,0,1),
+                  horizon(x,z,a,d,-1,0),horizon(x,z,a,d,0,-1));
+      // The first bank is already extended under the macro lens. Other banks
+      // fan out, then take the spiral impression in a second pass.
+      const curl=angle*3+10*r;
+      const rise=.99*Math.hypot(x+.624,z+.467)-.71+.11*Math.sin(curl)+.035*seed;
+      const groove=Math.abs(Math.sin(1.5*angle+5*r));
+      timing.push(rise,.87+.82*r+.15*Math.cos(curl),groove,angle+5*r);
+    }
+  }
+  data[hint]=1;
+  return { pitch, grid:new Float32Array(data), form:new Float32Array(light), slope:new Float32Array(normal),
+    horizon:new Float32Array(shadow), timing:new Float32Array(timing), sector:new Float32Array(sector),
+    pose:new Float32Array(data.length) };
+}
+// Each pin has a telescoping graphite stem and a short independent reversible head.
+// Ring pairs have separate normals so the glaze catches a fine line at either edge.
+function hexagon(T,bed) {
+  const p=[], n=[], piece=[], index=[];
+  function point(i,r,y,nx,ny,nz,part) {
+    const a=i*Math.PI/3;
+    p.push(r*Math.sin(a),y,r*Math.cos(a));
+    n.push(nx,ny,nz);
+    piece.push(part);
+  }
+  function band(r0,y0,r1,y1,ny,part) {
+    const k=Math.sqrt(1-ny*ny);
+    for (let i=0;i<6;i++) {
+      const a=(i+.5)*Math.PI/3, nx=k*Math.sin(a), nz=k*Math.cos(a), j=p.length/3;
+      point(i,r0,y0,nx,ny,nz,part);
+      point(i+1,r0,y0,nx,ny,nz,part);
+      point(i+1,r1,y1,nx,ny,nz,part);
+      point(i,r1,y1,nx,ny,nz,part);
+      index.push(j,j+1,j+2,j,j+2,j+3);
+    }
+  }
+  for (const s of [-1,1]) {
+    const j=p.length/3;
+    for (let i=0;i<6;i++) point(i*s,.495,.205*s,0,s,0,1);
+    for (let i=1;i<5;i++) index.push(j,j+i,j+i+1);
+  }
+  band(.495,-.205,.557,-.15,-.68,.65);
+  band(.557,-.15,.557,.15,0,.28);
+  band(.557,.15,.495,.205,.68,.65);
+  band(.526,-1,.526,0,0,0);
+  const g=new T.InstancedBufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  g.setAttribute('normal',new T.Float32BufferAttribute(n,3));
+  g.setAttribute('part',new T.Float32BufferAttribute(piece,1));
+  for (const name of ['grid','form','slope','horizon']) g.setAttribute(name,new T.InstancedBufferAttribute(bed[name],4));
+  g.setAttribute('sector',new T.InstancedBufferAttribute(bed.sector,2));
+  g.setAttribute('pose',new T.InstancedBufferAttribute(bed.pose,4).setUsage(T.DynamicDrawUsage));
+  g.setIndex(index);
+  g.instanceCount=bed.grid.length/4;
+  return g;
+}
+
+// Four weights of each letter share the same ink box. The last row is kept
+// whole for the dome. No per-frame font rasterization or texture upload.
+const cell=224, columns=8, rows=13;
+function specimen() {
+  const tile=document.createElement('canvas'), ctx=tile.getContext('2d');
+  tile.width=cell*columns; tile.height=cell*rows;
+  const ratios=[], letters=[];
+  const face=wght=>{ctx.font=wght+' 224px "Bricolage Grotesque", system-ui, sans-serif';};
+  ctx.fillStyle='#fff';
+  function print(text,x,y,width) {
+    const m=ctx.measureText(text);
+    ctx.save();
+    ctx.translate(x+2,y+2);
+    ctx.scale((width-4)/(m.actualBoundingBoxRight+m.actualBoundingBoxLeft),
+              (cell-4)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));
+    ctx.fillText(text,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);
+    ctx.restore();
+  }
+  face(760);
+  document.querySelectorAll('h1 span').forEach((el,line)=>{
+    const word=el.textContent, glyphs=[];
+    let left=Infinity,right=-Infinity,top=0,bottom=0;
+    for (let j=0;j<word.length;j++) {
+      const ch=word[j], m=ctx.measureText(ch);
+      const x=ctx.measureText(word.slice(0,j+1)).width-m.width-6*j-m.actualBoundingBoxLeft;
+      const width=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
+      left=Math.min(left,x); right=Math.max(right,x+width);
+      top=Math.max(top,m.actualBoundingBoxAscent); bottom=Math.max(bottom,m.actualBoundingBoxDescent);
+      glyphs.push({ch,x,width,up:m.actualBoundingBoxAscent,down:m.actualBoundingBoxDescent});
+    }
+    const width=right-left, height=top+bottom;
+    ratios.push(width/height);
+    glyphs.forEach((g,j)=>{
+      const index=letters.length;
+      letters.push({line, order:j/(word.length-1), x:(g.x-left)/width,y:(top-g.up)/height,
+        width:g.width/width,height:(g.up+g.down)/height,
+        u:index%columns, v:Math.floor(index/columns), ch:g.ch});
+    });
+  });
+  for (let weight=0;weight<4;weight++) {
+    face(760-weight*120);
+    for (const g of letters) print(g.ch,g.u*cell,(weight*3+g.v)*cell,cell);
+  }
+  face(760);
+  ctx.letterSpacing='-9.5px';
+  const name=document.querySelector("footer").dataset.glyph;
+  const m=ctx.measureText(name);
+  ratios.push((m.actualBoundingBoxRight+m.actualBoundingBoxLeft)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent));
+  print(name,0,12*cell,tile.width);
+  return {tile,ratios,letters};
+}
+
+// Each glyph rises through its own slit. The second line works from the
+// opposite end. The same mask sits on the paper-thin backdrop and moving caps.
+function compose(v) {
+  if (!v.lineBox) return [];
+  const {lineBox,beat,cursor,strike,eye}=v;
+  const [ox,oz,age,target]=strike;
+  const hit=project(v,ox,target?bowl(ox,oz):crown(ox,oz),oz);
+  const glyphs=[];
+  for (const g of font.letters) {
+    const i=g.line, j=i*4, forward=i!==1, order=forward?g.order:1-g.order;
+    const width=g.width*lineBox[j+2], height=g.height*lineBox[j+3];
+    const x=lineBox[j]+g.x*lineBox[j+2], y=lineBox[j+1]+g.y*lineBox[j+3];
+    const delay=.45+i*.255+order*.58;
+    const rise=smooth(delay,delay+.86,beat[1]);
+    const fold=smooth(.025+.035*i+.105*order,.164+.035*i+.105*order,beat[2]);
+    // Reprint the three lines from the top down as the low rim clears
+    // each baseline. The reverse scroll feeds them back into the same slits.
+    const returnAt=.805+.045*i+.022*order;
+    const back=smooth(returnAt,returnAt+.081,beat[2]);
+    const show=rise*(1-fold+back);
+    if (show<=0) continue;
+    const cx=x+.5*width, cy=y+.5*height;
+    const near=cursor[3]*(1-smooth(.03,.38,Math.hypot(cx-cursor[0],cy-cursor[1])/Math.min(w,h)));
+    const arrival=age-.44*Math.hypot(cx-hit[0],cy-hit[1])/eye[2]/(1+Math.hypot(ox,oz));
+    const kick=age<1.43 ? smooth(.045,.21,arrival)*(1-smooth(.21,.56,arrival)) : 0;
+    const dip=age<1.43 ? 1-smooth(0,.08,Math.abs(arrival-.08)) : 0;
+    const push=lineBox[j+3]*(near*(.145-.22*cursor[2])+.19*kick-.085*dip);
+    const weight=clamp(near*.98+kick*.77+(1-show)*.8)*3;
+    const exit=fold>0 && back===0;
+    const offset=(forward?1:-1)*(1-show)*lineBox[j+2]*.11;
+    glyphs.push({x:x+(exit?-offset:offset),y:y-push+(exit?0:height*(1-show)),
+      width,height:height*show,u:g.u,v:g.v+(exit?1-show:0),fraction:show,weight});
+  }
+  return glyphs;
+}
+
+const uniformSource=`
+  uniform mat3 axes;
+  uniform vec3 eye;
+  uniform vec2 viewport;
+  uniform vec4 beat;
+  uniform vec4 strike;
+  uniform vec4 phase;
+  uniform vec3 lamp;
+  uniform vec4 shadowWeights;
+  uniform sampler2D specimenMap, titleMap;
+  uniform float pitch, aperture;
+  uniform vec4 journey;
+  uniform mat3 stampAxes;
+  uniform vec2 stampSize;
+  vec2 projectPin(vec3 p) {
+    return eye.xy + eye.z * vec2(dot(axes[0],p),dot(axes[1],p));
+  }
+`;
+const inkSource=`
+  float stampInk(vec2 uv) {
+    if (min(uv.x,uv.y)<0.0 || max(uv.x,uv.y)>1.0) return 0.0;
+    return texture2D(specimenMap,vec2(uv.x,(12.+uv.y)/13.)).a;
+  }
+  float headline(vec2 p) {
+    return texture2D(titleMap,vec2(p.x/viewport.x,1.-p.y/viewport.y)).r;
+  }
+`;
+const backVertex=`
+  varying vec2 coord;
+  uniform vec2 viewport;
+  uniform vec3 eye;
+  uniform vec4 journey;
+  uniform float aperture;
+  void main() {
+    // After the title leaves, shade only the footprint of the cast shadow.
+    vec2 corner=position.xy*vec2(1.,-1.);
+    coord=journey.w>0. ? (corner+1.)*.5*viewport : eye.xy+corner*eye.z*(1.36+aperture);
+    gl_Position=vec4(coord/viewport*vec2(2.,-2.)+vec2(-1.,1.),.999,1.);
+  }
+`;
+const backFragment=uniformSource+inkSource+`
+  varying vec2 coord;
+  void main() {
+    vec2 q=(coord-eye.xy)/eye.z;
+    // Soft contact shadow under the floating rim, opposite the key.
+    vec3 drop=vec3(-lamp.x*.06,-.17,-lamp.z*.06);
+    vec2 offset=q-vec2(dot(axes[0],drop),dot(axes[1],drop))-vec2(0.,.052);
+    // Undo the camera bank on the receiving plane. Fold the six cuts
+    // into one wedge, then move its shadow with its own group of stems.
+    vec2 plane=vec2(dot(vec2(axes[1].z,-axes[0].z),offset),
+                   dot(vec2(-axes[1].x,axes[0].x),offset))/max(.32,axes[2].y);
+    float radius=length(plane);
+    float shadow=(1.-smoothstep(.49,1.13,radius))*.32;
+    if (aperture>.001) {
+      float angle=mod(atan(plane.y,plane.x+.00001)-.28,1.047198)-.523599+.28;
+      vec2 local=radius*vec2(cos(angle),sin(angle))-aperture*vec2(.91309,.40776);
+      float cut=max(length(local)-.93,abs(local.y)*.866025-.5*local.x);
+      shadow=mix(shadow,.24*(1.-smoothstep(-.22,.13,cut)),smoothstep(.0,.31,aperture));
+    }
+    shadow*=journey.x;
+    float ink=journey.w>0. ? headline(coord) : 0.;
+    gl_FragColor=vec4(mix(vec3(19.,19.,22.)/255.*shadow,vec3(1.),ink),max(shadow,ink));
+  }
+`;
+
+const pinVertex=uniformSource+`
+  attribute float part;
+  attribute vec2 sector;
+  attribute vec4 grid,form,slope,horizon,pose;
+  varying vec3 vNormal, vWorld;
+  varying vec2 vInk, vMark;
+  varying vec4 vFinish;
+  varying vec3 vPart;
+  vec3 turn(vec3 v,vec3 axis,float s,float c) {
+    return v*c+cross(axis,v)*s+axis*dot(axis,v)*(1.-c);
+  }
+  void main() {
+    vec2 at=grid.xy, delta=at-strike.xy;
+    float t=strike.z-length(delta)*.465/(1.+length(strike.xy))-.007*grid.z;
+    float morph=mix(1.-strike.w,strike.w,smoothstep(.07,.53,t));
+    morph=mix(morph,journey.y,journey.x);
+    float seated=pose.x, flight=pose.y, face=pose.z;
+    vec3 p=position*pitch, N=normal;
+    float side=0.;
+    if (part<.1) {
+      side=position.y;
+      p.y=mix(seated-.405*pitch,form.z,-position.y);
+    } else {
+      float a=face*3.14159265;
+      float s=sin(a), c=cos(a);
+      vec3 axis=vec3(1.,0.,0.);
+      if (face>.00001 && face<.99999) {
+        float bearing=atan(delta.y,delta.x+.00001)+1.57079633;
+        float snap=floor(bearing/.52359878+.5)*.52359878;
+        axis=vec3(cos(snap),0.,sin(snap));
+      }
+      p*=1.-.29*abs(s);
+      p=turn(p,axis,s,c);
+      N=turn(N,axis,s,c);
+      p.y+=seated+flight-.205*pitch;
+    }
+    p.xz+=at+sector*aperture;
+    vec2 pixel=projectPin(p);
+    // The raised heads carry their piece of the lettering through the throw.
+    vInk=mix(projectPin(p-vec3(0.,flight,0.)),pixel,phase.w);
+    vec3 markPoint=vec3(p.x,form.y-.246,p.z);
+    vMark=.5+vec2(dot(stampAxes[0],markPoint),dot(stampAxes[1],markPoint))/stampSize;
+    vec2 grade=mix(slope.xy,slope.zw,morph);
+    vec3 slopeN=normalize(vec3(-grade.x,1.,-grade.y));
+    vNormal=normalize(mix(N,slopeN,part>.95 ? .63*(1.-sin(face*3.14159)) : 0.));
+    vWorld=p;
+    vFinish=vec4(face,dot(horizon,shadowWeights)*(1.-morph),pose.w,grid.z);
+    vPart=vec3(part,side,flight);
+    gl_Position=vec4(pixel/viewport*vec2(2.,-2.)+vec2(-1.,1.),-dot(axes[2],p)*.25,1.);
+  }
+`;
+const pinFragment=uniformSource+inkSource+`
+  varying vec3 vNormal,vWorld;
+  varying vec2 vInk,vMark;
+  varying vec4 vFinish;
+  varying vec3 vPart;
+  float noiseAt(vec2 p) {
+    vec3 q=fract(vec3(p.xyx)*.1031);
+    q+=dot(q,q.yzx+33.33);
+    return fract((q.x+q.y)*q.z);
+  }
+  void main() {
+    float cap=step(.94,vPart.x);
+    float bevel=step(.5,vPart.x)-cap;
+    float black=smoothstep(.33,.67,vFinish.x);
+    float shadow=vFinish.y*(1.-smoothstep(.0,.165,vPart.z));
+    float mark=journey.x<1. ? (1.-journey.x)*black*stampInk(vMark)*step(.5,vPart.x) : 0.;
+    float porcelain=1.-black+mark;
+    vec3 V=axes[2];
+    vec3 N=normalize(vNormal);
+    vec3 L=normalize(lamp);
+    vec3 R=reflect(-V,N);
+    float grazing=1.-max(dot(V,N),0.);
+    float key=max(dot(L,N),0.);
+    float light=clamp(.54+.47*key+.132*dot(vWorld.xz,L.xz)
+                      +.23*min(0.,vWorld.y),.36,.972);
+    light*=1.-.36*shadow;
+    float grain=noiseAt(floor(vWorld.xz*15600.))-.5;
+    float irregular=(vFinish.w-.5)*.034+grain*.025;
+    float value=mix(.07+.084*key+.024*(1.-shadow),light,porcelain);
+    float stem=mix(.085,.415,porcelain)*(.68+.48*key);
+    if (vPart.x<.1) value=stem*exp(10.*vPart.y);
+    else if (vPart.x<.5) value=stem+.035;
+    else if (vPart.x<.9) value*=.68+.29*key;
+    // A long strip box and a thin opposing rim reflected by the fired glaze.
+    float strip=abs(dot(R,normalize(vec3(-L.x,.31,-L.z)))-.07-.06*phase.x+irregular*.17);
+    float broad=exp(-strip*strip*16.);
+    float sharp=1.-smoothstep(.012,.049,strip);
+    float rim=pow(max(dot(R,normalize(vec3(-L.z,.38,L.x))),0.),24.);
+    float softbox=pow(max(dot(R,normalize(vec3(L.x,.92,L.z))),0.),16.);
+    // Keep the graphite legible under the moving strip light. The bevel
+    // still catches a tight highlight as each cap rolls through the lamp.
+    float gloss=(.072*broad+.21*sharp+.39*rim+.23*pow(grazing,4.)+
+                 (.32-.24*porcelain)*softbox)*(1.-shadow*.65);
+    float edgeLight=smoothstep(.81,1.,length(vWorld.xz))*(.5+.5*dot(L,R));
+    gloss*=mix(.68,1.,porcelain);
+    gloss+=edgeLight*(.065+.12*bevel)+.09*sharp*bevel;
+    value+=gloss*(.22+.78*cap+.65*bevel)+irregular*(.36+.64*porcelain);
+    value+=bevel*(.066+.27*key*key)+vFinish.z*.21;
+    value-=.042*porcelain*max(0.,-vWorld.y)*cap;
+    // Sweep the grazing light past the macro lens before the crane finishes.
+    if (beat.y<2.1) {
+      float macro=1.-smoothstep(.64,2.1,beat.y);
+      float band=abs(vInk.x/viewport.x+.48*vInk.y/viewport.y-.32-.36*beat.y);
+      value*=1.-macro*(.16+.51*smoothstep(.0,1.,band));
+      value+=macro*.17*exp(-band*band*67.)*(bevel+cap*.29);
+      float excess=max(value-.72,0.);
+      value+=macro*(excess/(1.+excess*2.75)-excess);
+    }
+    value=mix(value,max(.91,value),mark);
+    vec3 color=vec3(value)+vec3(0.,0.,.012)*(1.-clamp(value,0.,1.));
+    float mask=journey.w>0. ? headline(vInk) : 0.;
+    float polarity=(1.-black)*(1.-step(.89,length(vWorld.xz))*step(.16,-vPart.y));
+    vec3 ink=mix(vec3(1.),vec3(19.,19.,22.)/255.,polarity);
+    color=mix(color,ink,mask);
+    gl_FragColor=vec4(color,1.);
+  }
+`;
+// Orthographic camera basis in stage pixels. Both hit testing and rendering use these axes.
+function basis(elevation,azimuth,roll) {
+  const c=Math.cos(azimuth),s=Math.sin(azimuth),h=Math.sin(elevation),v=Math.cos(elevation);
+  const a=Math.cos(roll),b=Math.sin(roll);
+  return new Float32Array([
+    a*c-b*s*h, b*v, -a*s-b*c*h,
+    b*c+a*s*h, -a*v, -b*s+a*c*h,
+    s*v, h, c*v
+  ]);
+}
+function project(view,x,y,z) {
+  const {axes:m,eye:e}=view;
+  return [e[0]+e[2]*(m[0]*x+m[1]*y+m[2]*z),e[1]+e[2]*(m[3]*x+m[4]*y+m[5]*z)];
+}
+
+let w=0,h=0,height=0,margin=0,small=false,dpr=1,bed,font,view,engine,path;
+let start=clock(), last=0, wave=-10, state=Number(motion.matches), origin=[0,0], pending;
+let scroll=0, skip=motion.matches || scrollY>5, sizeDirty=true, fontDirty=true, scrollDirty=true;
+let reduced=motion.matches;
+let frame=0, timer=0, touch, inView=true, intro=0;
+const mouse={ x:-999,y:-999,dx:0,dy:0,force:0,near:0,down:false,inside:false,trace:false };
+const wakes=[];
+let preview=0, hoveringFlash=false, lastWake=-10, scrollEnergy=0, loadOnRim=0;
+
+function lines(reveal,pan,open,seal) {
+  const [a,b,c]=font.ratios;
+  const usable=w-margin*2, type=new Float32Array(12);
+  function line(i,x,y,height,ratio) {
+    const enter=smooth(.17+i*.18,1.92+i*.17,reveal);
+    const inkHeight=height*(.84+.16*enter);
+    type.set([x,y-inkHeight,inkHeight*ratio,inkHeight],4*i);
+  }
+  if (small) {
+    const size=Math.min(h*.134,w*.495/a,w*.78/(b*1.24));
+    const full=Math.min(usable/c,.125*h);
+    line(0,margin,h*.168,size,a);
+    line(1,margin+w*(.109+.04*pan-.08*open),h*(.355-.035*seal),size*(1.24-.13*seal),b);
+    line(2,margin,mix(Math.min(.833*h,.54*h+w*.287),.487*h,open),full,c);
+  } else {
+    const cap=Math.min(.208*h,.821*w/c,.334*w/a);
+    const scale=mix(1,.64,open);
+    const middle=cap*1.24*scale;
+    const indent=w*(.092+.047*pan)*(1.-seal*.85);
+    const firstEnd=margin+cap*scale*a;
+    line(0,margin,mix(.314,.222,open)*h,cap*scale,a);
+    line(1,mix(margin+indent,firstEnd+.033*w,open),mix(.594-.048*seal,.25,open)*h,middle*(1-.13*seal),b);
+    line(2,margin,mix(.837,.396,open)*h,cap*scale,c);
+  }
+  const {artTop,leave}=path;
+  // Make room for the name on the reverse, then carry this same lockup
+  // through the crane back from the rim.
+  const clear=Math.max(smooth(.5,.79,scroll),leave,small ? 0 : seal*(1-smooth(.02,.26,scroll)));
+  const cap=Math.min((small ? .79 : .367)*w/b, height*(small ? .095 : .117));
+  for (let i=0;i<3;i++) {
+    const j=i*4;
+    type[j]=mix(type[j],margin+(i===1?w*.035:0),clear);
+    const baseline=mix(h*.49-cap*1.74,height*(small ? .105 : .146),smooth(.48,.78,scroll));
+    type[j+1]=artTop+mix(type[j+1],baseline+i*cap*1.24,clear);
+    type[j+2]=mix(type[j+2],cap*font.ratios[i],clear);
+    type[j+3]=mix(type[j+3],cap,clear);
+  }
+  return type;
+}
+function cameraAt(time,seconds) {
+  const crane=smooth(.29,2.56,seconds), settle=smooth(1.12,3.06,seconds);
+  // Wide, overhead, reverse bank, a push across the rim, then the skyline.
+  const top=smooth(0,.286,scroll), turn=smooth(.236,.542,scroll);
+  const pass=smooth(.49,.77,scroll), low=smooth(.718,1,scroll);
+  const open=smooth(.345,.78,scroll);
+  const impact=motion.matches ? 3 : time-wave;
+  // Compress into the strike, pull back with the flying caps, then
+  // ease into the landing. A strike near the rim leans the lens with it.
+  const load=1-smooth(0,.105,Math.abs(impact-.105));
+  const recoil=impact<1.43 ? Math.sin(impact*14)*Math.exp(-impact*3.55) : 0;
+  const throwBack=smooth(.08,.33,impact)*(1-smooth(.33,.79,impact));
+  const seal=mix(1-state,state,smooth(.14,.82,impact));
+  const idle=motion.matches?0:Math.sin(time*.59);
+  const elevation=small ? .91 : .684;
+  const roll=small ? .164 : .215;
+  const clear=small ? 0 : seal*(1-smooth(.02,.26,scroll));
+  const base=Math.min(w*(small ? .469 : .371-.128*clear),h*(small ? .491 : .66));
+  const aimX=w*(small ? .5 : .615+.1*clear), aimY=h*(small ? .543 : .487);
+  const pitch=mix(.315,elevation,crane)+.022*idle+.077*mouse.dy+.055*seal
+              +(1.325-elevation)*top-.46*turn-.433*pass-.26*low-.067*recoil+.06*throwBack;
+  const yaw=mix(-.66,0,settle)+mouse.dx*.134-.59*top+1.38*turn+.61*pass-1.12*low+.14*origin[0]*throwBack;
+  const bank=mix(-.25,roll,settle)+.017*idle+.045*mouse.dx-.41*top+.49*turn-.45*pass+.15*low
+             +(.062-.095*origin[0])*recoil;
+  const zoom=(1.+8.6*(1.-crane)**2)*(1.+.088*(crane-settle)+.094*top+.32*turn+.79*pass-.37*low
+             +.058*load-.116*throwBack-.024*seal+.045*mouse.force);
+  const radius=base*zoom;
+  const x=mix(aimX,w*.51,top)+w*(.096*(turn-pass)-.119*(pass-low)+.02*mouse.dx);
+  const y=mix(aimY,h*(small ? .774 : .84),open)+h*(.021*mouse.dy+.031*recoil-.16*(pass-low));
+  // The skyline pulls back into the reading column. Keep one orthographic
+  // projection, including when the rim crosses a change of background.
+  const {artTop,leave,enter,close,skillsIn,workIn,night,disc}=path;
+  const travel=motion.matches?0:path.travel;
+  const focus=project({axes:basis(pitch,yaw,bank),eye:[0,0,radius]},-.624,
+    mix(.012,bowl(-.624,-.467),smooth(1.36,2.06,seconds)),-.467);
+  // A fast stroke pitches the rigid bed towards edge-on. The extra
+  // foreshortening drains away even when the scroll stops mid-turn.
+  const crest=k=>4*k*(1-k);
+  const bankIn=crest(enter)-crest(skillsIn)+crest(workIn)-crest(night)+crest(close);
+  const weight=smooth(0,1,loadOnRim)*(1-disc.aperture);
+  const rock=(disc.rock || 0)*smooth(0,.67,loadOnRim);
+  const nextPitch=Math.max(.32,disc.tilt-.32*Math.abs(rock)-.35*weight+.026*idle+.078*mouse.dy);
+  const nextYaw=disc.yaw+.81*rock+.18*mouse.dx;
+  const nextRoll=disc.roll-.49*rock+.026*idle+.05*mouse.dx+.13*weight;
+  const axes=basis(mix(pitch,nextPitch,leave),mix(yaw,nextYaw,leave),mix(bank,nextRoll,leave));
+  const nextRadius=disc.radius*(1+.042*mouse.force-.048*weight-.16*Math.abs(rock));
+  const pullBack=Math.max(leave,smooth(.708,.958,scroll));
+  const eye=[
+    mix(x-focus[0]*(1.-crane),disc.x+mouse.dx*disc.radius*.033,pullBack),
+    mix(artTop+y-focus[1]*(1.-crane),disc.y+mouse.dy*disc.radius*.03,leave),
+    mix(radius,nextRadius,pullBack)
+  ];
+  if (disc.bottomLimit != null) {
+    // Project the lip and the longer stems inside it onto screen Y.
+    // Leave an opaque strip between the furthest tip and the text fade.
+    const radial=Math.hypot(axes[3],axes[5]), down=Math.abs(axes[4]);
+    const reach=disc.aperture*radial + bed.pitch + Math.max(
+      radial+.14*down, .92*radial+.3*down, .82*radial+.46*down);
+    eye[2]=Math.min(eye[2],Math.max(1,disc.bottomLimit-eye[1])/reach);
+  }
+  const cue=state===0 ? smooth(2.56,3.12,seconds)*(1.-smooth(3.39,4.08,seconds)) : 0;
+  const markWidth=small?1.22:1.02;
+  const angle=3.62-1.37*(1-settle)+.31*idle+.51*mouse.dx+1.22*top+1.67*turn+.96*pass+.7*low+.65*recoil
+              +.67*throwBack+leave*(1.38+.61*travel+.51*bankIn);
+  const lamp=[Math.cos(angle),.57+.18*top-.41*pass+.19*mouse.dy+.29*leave,Math.sin(angle)];
+  const shadowWeights=[Math.max(0,lamp[0])**2,Math.max(0,lamp[2])**2,
+                       Math.max(0,-lamp[0])**2,Math.max(0,-lamp[2])**2];
+  const title=artTop+h>0 && (scroll>0 || leave<1);
+  const curve=.85*skillsIn-.39*workIn+.1*night+.44*close;
+  const dark=skillsIn-workIn+close;
+  return {
+    axes,eye,aperture:disc.aperture,viewport:[w,height],pitch:bed.pitch,lineBox:title?lines(seconds,top-turn,open,seal):null,
+    stampAxes:basis(elevation+.055,0,roll), stampSize:[markWidth,markWidth/font.ratios[3]],
+    beat:[motion.matches?0:time,seconds,scroll,Number(!motion.matches)],lamp,shadowWeights,
+    phase:[idle*.28+mouse.dx*.45+1.85*(1.-settle),cue,open,smooth(.32,.67,scroll)],
+    cursor:[mouse.x,mouse.y,mouse.force,mouse.near],
+    strike:[...origin,Math.min(3,impact),state],
+    journey:[leave,curve,dark,Number(title)]
+  };
+}
+
+// Evaluate once per head, not once per vertex. One dynamic vec4 per instance
+// gives the picker, the GPU and the offline renderer exactly the same heights.
+function poseField(v) {
+  const {grid,form,timing,pose,pitch,sector}=bed;
+  const {axes:m,eye:e,strike,beat,phase,cursor}=v;
+  const [ox,oz,age,target]=strike, [time,seconds,progress,live]=beat;
+  const spread=.465/(1+Math.hypot(ox,oz));
+  const [leave,curve,dark]=v.journey;
+  const {ink,wave:stampWave}=impressions;
+  const px=(cursor[0]-e[0])/e[2], py=(cursor[1]-e[1])/e[2];
+  const active=live*smooth(1.66,2.62,seconds)*(1-smooth(.0,.15,age)+smooth(.92,1.43,age));
+  const march=progress>.127 && progress<.636;
+  const edge=(progress-.127)*2.75;
+  const idle=active*(1-preview)*(march?0:1);
+  // One rolling swell continues through the pauses between titles.
+  // Scroll adds energy and moves the same crest in either direction.
+  const tide=time*1.67+path.distance*6.4;
+  const {fronts}=path;
+  for (let i=0;i<grid.length;i+=4) {
+    const x=grid[i], z=grid[i+1], seed=grid[i+2], r=form[i+3];
+    let seat=form[i+target], lift=0, face=target, shine=0;
+    if (seconds<2.58) {
+      const a=seconds-timing[i], b=seconds-timing[i+1];
+      const up=smooth(0,.52,a), groove=smooth(0,.64,b);
+      const crest=4*up*(1-up), press=4*groove*(1-groove);
+      seat=mix(form[i+2]+.48*pitch,mix(.012,seat,groove),up)+.126*crest-.044*press;
+      shine=.69*crest+.45*press;
+    }
+    if (age<1.56 && leave<1) {
+      const dist=Math.sqrt((x-ox)**2+(z-oz)**2);
+      const t=age-dist*spread-.007*seed;
+      const morph=mix(1-target,target,smooth(.07,.53,t)), spin=smooth(.155,.455,t);
+      seat=mix(form[i],form[i+1],morph);
+      face=mix(1-target,target,spin);
+      if (t>0 && t<.87) {
+        const u=clamp((t-.072)/.456);
+        const dent=smooth(0,.056,t)*(1-smooth(.056,.136,t));
+        const land=Math.max(t-.528,0);
+        seat-=dent*(.073+.068*Math.exp(-dist*12))+.047*Math.sin(land*39)*Math.exp(-13*land);
+        lift=4*u*(1-u)*(.329+.023*seed-.074*Math.min(1,dist));
+        const glint=1-smooth(0,.095,Math.abs(t-.48));
+        shine=dent*.74+Math.sin(spin*Math.PI)*.49+glint*.86;
+      }
+      // A much shallower echo returns from the lip after the stamp lands.
+      const echo=1-smooth(0,.128,Math.abs(age-1.34+.36*r));
+      seat+=echo*.054; shine+=echo*.7;
+    }
+    if (leave>0) {
+      const amount=ink[i/4], pulse=stampWave[i/4];
+      // The same radial throw turns the whole bed over at each seam.
+      // New letters press into the curved face and lift the opposite caps.
+      const delay=Math.max(0,.53*r+.038*Math.sin(2*timing[i+3])+.012*seed);
+      const turn=smooth(delay,delay+.39,dark);
+      const change=4*turn*(1-turn);
+      const raised=mix(form[i],form[i+1],curve)+amount*.047;
+      const handoff=smooth(delay,delay+.39,leave);
+      const arc=4*handoff*(1-handoff);
+      seat=mix(seat,raised+.068*pulse,handoff)+.04*(arc+change);
+      face=mix(face,mix(turn,1-turn,amount),handoff);
+      lift=mix(lift,.104*change+.083*Math.max(0,pulse),handoff)+.153*arc;
+      shine=mix(shine,.38*change+.49*Math.max(0,pulse),handoff)+.44*arc;
+    }
+    if (active>0) {
+      let flip=grid[i+3]*phase[1], swell=0;
+      // Small groups race along the grooves. Keep the wordmark at rest.
+      const rim=target || leave>0 ? smooth(.76,.88,r):1;
+      // Let the whole spiral breathe, keeping the center of a mark calmer
+      // than the rim. The passing ridge reveals the sides of the pins.
+      const relief=.42+.58*rim;
+      const roll=Math.sin(5*z+2.7*x+2*r-tide);
+      const crest=smooth(.38,1,roll)*relief;
+      swell+=(.012+.026*scrollEnergy)*roll*relief+(.025+.055*scrollEnergy)*crest;
+      shine+=active*(.27+.28*scrollEnergy)*crest;
+      for (const front of fronts) {
+        const d=x+.27*z+.14*r-front.x;
+        const ridge=(1-smooth(0,.31,Math.abs(d)))*front.power;
+        const trough=(1-smooth(0,.22,Math.abs(d-.32)))*front.power;
+        swell+=(.102*ridge-.036*trough)*(.74+.26*rim);
+        shine+=active*.61*ridge;
+      }
+      if (idle && timing[i+2]<.115 && r>.32 && r<.95 && seed<.59) {
+        const pass=.5+.5*Math.cos(timing[i+3]-time*1.54);
+        flip=Math.max(flip,smooth(.846,.994,pass)*idle*rim);
+      }
+      if (march) {
+        const front=edge-r-.058*Math.sin(2*timing[i+3]);
+        const peel=smooth(0,.123,front)*(1-smooth(.157,.33,front));
+        flip=Math.max(flip,peel);
+        swell+=.068*peel;
+      }
+      if (preview>0) {
+        const arc=preview*smooth(.72,.88,r)*(.5+.5*Math.sin(time*5+timing[i+3]*3));
+        flip=Math.max(flip,arc); swell+=.045*arc;
+      }
+      if (cursor[3]>.001) {
+        const u=x+sector[i/2]*v.aperture, t=z+sector[i/2+1]*v.aperture;
+        const dx=m[0]*u+m[1]*seat+m[2]*t-px, dy=m[3]*u+m[4]*seat+m[5]*t-py;
+        const d2=dx*dx+dy*dy;
+        if (d2<.38) {
+          const near=Math.exp(-d2*21)*cursor[3];
+          const collar=(1-smooth(0,.19,Math.abs(Math.sqrt(d2)-.32)))*cursor[3];
+          swell+=near*(.112-.24*cursor[2])+collar*(.047*cursor[2]-.024);
+          shine+=near*.56+collar*.17;
+        }
+      }
+      for (let n=0;n<wakes.length;n++) {
+        const pulse=wakes[n], t=time-pulse.time;
+        const distance=Math.sqrt((x-pulse.x)**2+(z-pulse.z)**2);
+        const delta=distance-t*pulse.speed;
+        if (Math.abs(delta)<.24) {
+          const envelope=(1-smooth(0,.24,Math.abs(delta)))*(1-smooth(.04,.96,t))*pulse.power;
+          swell+=.056*Math.cos(delta*19)*envelope;
+          shine+=.42*envelope;
+        }
+        if (pulse.drag && t<.76 && distance<.119) {
+          flip=Math.max(flip,(1-smooth(.048,.119,distance))*smooth(0,.14,t)*(1-smooth(.32,.76,t)));
+        }
+      }
+      seat+=active*swell;
+      flip*=active;
+      face=mix(face,1-face,flip);
+      lift+=.117*flip+.034*Math.sin(flip*Math.PI);
+      shine+=.21*flip;
+    }
+    pose[i]=Math.max(form[i+2]+pitch*.41,seat);
+    pose[i+1]=lift; pose[i+2]=face; pose[i+3]=Math.min(1,shine);
+  }
+}
+function gpu(T) {
+  const canvas=document.createElement('canvas');
+  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
+  if (!gl) return null;
+  const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
+  renderer.setClearColor(0,0);
+  const scene=new T.Scene(), camera=new T.Camera();
+  const title=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
+  const uniforms={specimenMap:{value:null},titleMap:{value:title.texture}};
+  const material=(vertexShader,fragmentShader,depthTest=true)=>new T.ShaderMaterial({
+    uniforms,vertexShader,fragmentShader,depthTest,depthWrite:depthTest
+  });
+  const background=new T.Mesh(new T.PlaneGeometry(2,2),material(backVertex,backFragment,false));
+  background.frustumCulled=false;
+  background.renderOrder=-1;
+  scene.add(background);
+  const pinMaterial=material(pinVertex,pinFragment);
+  // A small batch of quads writes the title in screen coordinates. Sampling
+  // this texture on both sides of the silhouette keeps every edge registered.
+  const typeScene=new T.Scene(), quads=new T.BufferGeometry();
+  const points=new Float32Array(24*4*3), texels=new Float32Array(points.length);
+  const indices=[];
+  for (let j=0;j<24*4;j+=4) indices.push(j,j+1,j+2,j,j+2,j+3);
+  quads.setAttribute('position',new T.BufferAttribute(points,3).setUsage(T.DynamicDrawUsage));
+  quads.setAttribute('atlas',new T.BufferAttribute(texels,3).setUsage(T.DynamicDrawUsage));
+  quads.setIndex(indices);
+  const ink=material(`
+    attribute vec3 atlas;
+    varying vec3 sampleAt;
+    void main(){
+      sampleAt=atlas;
+      gl_Position=vec4(position,1.);
+    }
+  `,`
+    uniform sampler2D specimenMap;
+    varying vec3 sampleAt;
+    void main(){
+      float a=texture2D(specimenMap,sampleAt.xy).a;
+      float b=texture2D(specimenMap,sampleAt.xy+vec2(0.,3./13.)).a;
+      gl_FragColor=vec4(vec3(mix(a,b,sampleAt.z)),1.);
+    }
+  `,false);
+  ink.blending=T.AdditiveBlending;
+  ink.transparent=true;
+  ink.side=T.DoubleSide;
+  ink.forceSinglePass=true;
+  const print=new T.Mesh(quads,ink);
+  print.frustumCulled=false;
+  typeScene.add(print);
+  let lastTitle='';
+  function renderType(v) {
+    const glyphs=compose(v);
+    // Idle light and parallax don't change the type mask.
+    const key=glyphs.map(g=>[g.u,g.v,g.x,g.y,g.width,g.height,g.weight].join(',')).join('/');
+    if (lastTitle===key) return;
+    lastTitle=key;
+    let k=0;
+    for (const g of glyphs) {
+      const row=Math.min(2,Math.floor(g.weight));
+      for (let corner=0;corner<4;corner++) {
+        const right=corner===1||corner===2?1:0, bottom=corner<2?0:1;
+        points[k]=2*(g.x+right*g.width)/w-1;
+        points[k+1]=1-2*(g.y+bottom*g.height)/height;
+        texels[k]=(g.u+right)/columns;
+        texels[k+1]=(g.v+3*row+g.fraction*bottom)/rows;
+        texels[k+2]=g.weight-row;
+        k+=3;
+      }
+    }
+    quads.setDrawRange(0,glyphs.length*6);
+    quads.attributes.position.needsUpdate=quads.attributes.atlas.needsUpdate=true;
+    renderer.setRenderTarget(title);
+    renderer.render(typeScene,camera);
+    renderer.setRenderTarget(null);
+  }
+  let pins, lastBed, lastFont, failed=false;
+  renderer.debug.onShaderError=()=>{ failed=true; };
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    fallback();
+  });
+  return {
+    canvas,
+    resize(){
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(w,height,false);
+      title.setSize(Math.floor(w*dpr),Math.floor(height*dpr));
+      lastTitle=null;
+    },
+    draw(v, overlay=false){
+      if (bed!==lastBed) {
+        if (pins) { scene.remove(pins); pins.geometry.dispose(); }
+        pins=new T.Mesh(hexagon(T,bed),pinMaterial);
+        pins.frustumCulled=false;
+        scene.add(pins);
+        lastBed=bed;
+      }
+      if (lastFont!==font) {
+        uniforms.specimenMap.value?.dispose();
+        const texture=new T.CanvasTexture(font.tile);
+        texture.flipY=false;
+        texture.generateMipmaps=false;
+        texture.minFilter=T.LinearFilter;
+        uniforms.specimenMap.value=texture;
+        lastFont=font;
+        lastTitle=null;
+      }
+      pins.geometry.attributes.pose.needsUpdate=true;
+      for (const [key,value] of Object.entries(v)) {
+        uniforms[key] ??= {value};
+        uniforms[key].value=value;
+      }
+      renderer.autoClear=!overlay;
+      if (v.lineBox) renderType(v);
+      renderer.render(scene,camera);
+      if (failed) throw new Error('Pin material unavailable');
+    },
+    dispose(){
+      pins?.geometry.dispose();
+      background.geometry.dispose(); background.material.dispose(); pinMaterial.dispose();
+      quads.dispose(); ink.dispose(); title.dispose();
+      uniforms.specimenMap.value?.dispose();
+      renderer.dispose();
+    }
+  };
+}
+
+// Offline and non-WebGL path. Use the same relief, two states, camera and type bounds.
+function canvasRenderer() {
+  const canvas=document.createElement('canvas'), g=canvas.getContext('2d');
+  const poly=new Path2D();
+  for (let i=0;i<6;i++) poly.lineTo(Math.sin(i*Math.PI/3),Math.cos(i*Math.PI/3));
+  poly.closePath();
+  const shades=Array.from({length:256},(_,i)=>'rgb('+i+','+i+','+Math.min(i+3,255)+')');
+  return {
+    canvas, basic:true,
+    resize(){canvas.width=Math.round(w*dpr); canvas.height=Math.round(height*dpr);},
+    draw(v, overlay=false){
+      g.setTransform(dpr,0,0,dpr,0,0);
+      if (!overlay) g.clearRect(0,0,w,height);
+      const {grid,slope,pitch,pose,horizon,sector,form}=bed,{eye,axes:m,strike,lamp,shadowWeights}=v;
+      const r=pitch*eye[2]*.552, spread=.465/(1+Math.hypot(...origin));
+      const scale=eye[2]*dpr;
+      if (v.journey[0]) {
+        const [sx,sy]=project(v,-lamp[0]*.06,-.17,-lamp[2]*.06);
+        g.setTransform(m[0]*scale,m[3]*scale,m[2]*scale,m[5]*scale,sx*dpr,sy*dpr+scale*.052);
+        g.beginPath();
+        for (let j=0;j<6;j++) {
+          const a=j*Math.PI/3, dir=a+Math.PI/6+.42;
+          const x=v.aperture*Math.cos(dir), z=v.aperture*Math.sin(dir);
+          g.moveTo(x,z);
+          g.arc(x,z,.9,a,a+Math.PI/3);
+          g.closePath();
+        }
+        g.globalAlpha=.24*v.journey[0]; g.fillStyle='#131316';
+        g.filter='blur('+Math.max(1,scale*.105)+'px)';
+        g.fill();
+        g.filter='none'; g.globalAlpha=1;
+        g.setTransform(dpr,0,0,dpr,0,0);
+      }
+      // Batch the graphite shafts behind the caps. Their feet stay on
+      // the cut surface while a tossed head can lift clear of its stem.
+      g.beginPath();
+      for (let i=0;i<grid.length;i+=4) {
+        const u=grid[i]+sector[i/2]*v.aperture, z=grid[i+1]+sector[i/2+1]*v.aperture;
+        const a=eye[0]+eye[2]*(m[0]*u+m[2]*z), b=eye[1]+eye[2]*(m[3]*u+m[5]*z);
+        const foot=eye[2]*form[i+2], head=eye[2]*(pose[i]-.405*pitch);
+        g.moveTo(a+foot*m[1],b+foot*m[4]);
+        g.lineTo(a+head*m[1],b+head*m[4]);
+      }
+      g.strokeStyle='#1c1c21'; g.lineWidth=r*1.64; g.stroke();
+      for (let i=0;i<grid.length;i+=4) {
+        const x=grid[i], z=grid[i+1], y=pose[i]+pose[i+1], face=pose[i+2];
+        const u=x+sector[i/2]*v.aperture, tZ=z+sector[i/2+1]*v.aperture;
+        const a=eye[0]+eye[2]*(m[0]*u+m[1]*y+m[2]*tZ);
+        const b=eye[1]+eye[2]*(m[3]*u+m[4]*y+m[5]*tZ);
+        if (a < -r || a>w+r || b < -r*3 || b>height+r) continue;
+        const t=strike[2]-Math.hypot(x-strike[0],z-strike[1])*spread-.007*grid[i+2];
+        const k=mix(mix(1-state,state,smooth(.07,.53,t)),v.journey[1],v.journey[0]);
+        const edge=r*Math.abs(Math.cos(face*Math.PI));
+        const nx=mix(slope[i],slope[i+2],k), nz=mix(slope[i+1],slope[i+3],k);
+        const key=-nx*lamp[0]-nz*lamp[2];
+        let shadow=0;
+        for (let j=0;j<4;j++) shadow+=horizon[i+j]*shadowWeights[j];
+        const brightness=clamp(211+88*key+31*(lamp[0]*x+lamp[2]*z)-72*shadow*(1-k),96,255);
+        const glint=1-smooth(.0,.14,Math.abs(key+.3*lamp[1]+.09*v.phase[0]));
+        const grey=Math.round(clamp(mix(brightness,clamp(42+70*key,24,102),face)+48*pose[i+3]+21*glint,0,255));
+        g.setTransform(m[0]*r*dpr,m[3]*r*dpr,m[2]*edge*dpr,m[5]*edge*dpr,a*dpr,b*dpr);
+        g.fillStyle=shades[grey]; g.fill(poly);
+        if (r*dpr>5) {
+          g.strokeStyle=shades[Math.min(255,grey+29)]; g.lineWidth=.052; g.stroke(poly);
+        }
+      }
+      g.setTransform(dpr,0,0,dpr,0,0);
+      const opacity=(1-v.journey[0])*mix(1-state,state,smooth(.44,.98,strike[2]));
+      const center=project(v,0,.25,0);
+      const sw=v.stampSize[0]*eye[2],sh=sw/font.ratios[3]*Math.min(1,m[7]/v.stampAxes[7]);
+      g.globalAlpha=opacity;
+      g.drawImage(font.tile,0,12*cell,font.tile.width,cell,center[0]-sw/2,center[1]-sh/2,sw,sh);
+      g.globalAlpha=1;
+      g.globalCompositeOperation='difference';
+      for (const letter of compose(v)) {
+        const {x,y,width,height,u,fraction,weight}=letter;
+        const row=letter.v+3*Math.round(weight);
+        g.drawImage(font.tile,u*cell,row*cell,cell,fraction*cell,x,y,width,height);
+      }
+      g.globalCompositeOperation='source-over';
+    }
+  };
+}
+
+function output(next) {
+  engine?.canvas.remove();
+  engine?.dispose?.();
+  engine=next;
+  engine.canvas.setAttribute('aria-hidden','true');
+  engine.canvas.className='field';
+  document.body.prepend(engine.canvas);
+  sizeDirty=true;
+  request();
+}
+function fallback() {
+  if (!engine?.basic) output(canvasRenderer());
+}
+function layout() {
+  projects.layout();
+  w=art.clientWidth; h=art.clientHeight; height=engine.canvas.clientHeight;
+  margin=parseFloat(getComputedStyle(document.querySelector('.summary')).paddingLeft);
+  const compact=narrow.matches;
+  // Canvas draws each hexagon separately. Use the phone lattice there
+  // too, without changing the layout, aperture, camera or picking math.
+  const pitch=compact || engine.basic ? .0298 : .0178;
+  if (bed?.pitch!==pitch) bed=field(pitch);
+  small=compact;
+  dpr=Math.min(devicePixelRatio||1,2);
+  engine.resize();
+  sizeDirty=false;scrollDirty=true;
+}
+
+// Nearest visible cap in projected space, including height. A ray into y=0 would
+// drift by several pin spacings at the center and much farther at grazing angles.
+function pick(a,b) {
+  if (!view || !bed) return null;
+  const {axes:m,eye:e,aperture}=view, {grid,pose,pitch,sector}=bed;
+  const sx=(a-e[0])/e[2], sy=(b-e[1])/e[2];
+  const tolerance=pitch*1.28+2/e[2];
+  let best=Infinity, found=null;
+  for (let i=0;i<grid.length;i+=4) {
+    const x=grid[i],z=grid[i+1],y=pose[i]+pose[i+1];
+    const u=x+sector[i/2]*aperture, v=z+sector[i/2+1]*aperture;
+    const dx=m[0]*u+m[1]*y+m[2]*v-sx;
+    if (Math.abs(dx)>tolerance) continue;
+    const dy=m[3]*u+m[4]*y+m[5]*v-sy;
+    const dist=dx*dx+dy*dy;
+    if (dist>tolerance*tolerance) continue;
+    const score=dist-.32*pitch*pitch*(m[6]*u+m[7]*y+m[8]*v);
+    if (score<best) {best=score; found=[x,z];}
+  }
+  return found;
+}
+function announce() {
+  flash.setAttribute('aria-pressed',String(Boolean(state)));
+  relief.textContent=state ? 'Black dome with brizz in white. Press to restore the crater.'
+                           : 'A spiral crater of white porcelain pins. Press to turn them over.';
+}
+function stamp(point) {
+  const now=clock();
+  skip=true;
+  if (!motion.matches && now-wave<1.43) {
+    pending=point;
+  } else {
+    state=1-state;
+    wave=motion.matches ? now-3 : now;
+    origin=point;
+    pending=null;
+    wakes.length=0;
+    announce();
+  }
+  request();
+}
+flash.addEventListener('click',()=>stamp(state?[.27,.16]:[-.24,-.17]));
+// A tap stamps. Moving with pressure combs a temporary stripe of reversed
+// heads. A vertical touch gesture can still be claimed by native scrolling.
+function trace(now) {
+  const drag=!!touch?.drag, elapsed=now-lastWake;
+  if (!mouse.inside || (!mouse.trace && !(mouse.down && elapsed>.36))) return;
+  if (elapsed<(drag?.034:.082)) return;
+  mouse.trace=false;
+  const hit=pick(mouse.x,mouse.y);
+  if (!hit) return;
+  const prev=wakes.at(-1);
+  const gap=prev?Math.hypot(hit[0]-prev.x,hit[1]-prev.z):0;
+  if (prev && gap<(drag?.04:.094) && elapsed<.35) return;
+  const speed=clamp(gap/elapsed*.19);
+  wakes.push({x:hit[0],z:hit[1],time:now,drag,power:mouse.down?1.24:.54+.48*speed,speed:.81+.36*speed});
+  if (wakes.length>8) wakes.shift();
+  lastWake=now;
+}
+function move(event) {
+  const rect=art.getBoundingClientRect();
+  mouse.x=event.clientX-rect.left;
+  mouse.y=event.clientY;
+  mouse.inside=mouse.trace=true;
+  if (touch && Math.hypot(event.clientX-touch.x,event.clientY-touch.y)>9) {
+    touch.drag=true;
+  }
+  if (motion.matches) art.classList.toggle('over',!!pick(mouse.x,mouse.y));
+  else request();
+}
+function leave() {
+  touch=null; mouse.down=mouse.inside=mouse.trace=false;
+  if (motion.matches) art.classList.toggle('over',false);
+  else request();
+}
+art.addEventListener('pointermove',event=>{
+  if (event.isPrimary && (event.target===art || event.pointerId===touch?.id)) move(event);
+});
+art.addEventListener('pointerdown',event=>{
+  if (!event.isPrimary || event.button!==0 || event.target!==art || path?.leave===1) return;
+  move(event);
+  const hit=pick(mouse.x,mouse.y);
+  if (!hit) return;
+  touch={id:event.pointerId,x:event.clientX,y:event.clientY,hit};
+  mouse.down=true;
+  art.setPointerCapture(event.pointerId);
+});
+art.addEventListener('pointerup',event=>{
+  if (!event.isPrimary) return;
+  if (event.pointerId===touch?.id && !touch.drag && Math.hypot(event.clientX-touch.x,event.clientY-touch.y)<=9) stamp(touch.hit);
+  touch=null; mouse.down=false;
+  if (event.pointerType!=='mouse') leave();
+  request();
+});
+art.addEventListener('pointercancel',leave);
+art.addEventListener('pointerleave',leave);
+flash.addEventListener('pointerenter',e=>{hoveringFlash=e.pointerType==='mouse';leave();});
+flash.addEventListener('pointerleave',()=>{hoveringFlash=false;request();});
+flash.addEventListener('focus',request);
+flash.addEventListener('blur',request);
+addEventListener('blur',leave);
+
+function pause() {
+  cancelAnimationFrame(frame); clearTimeout(timer); frame=timer=0;
+}
+function request() {
+  if (document.hidden || !inView || frame) return;
+  clearTimeout(timer); timer=0;
+  frame=requestAnimationFrame(render);
+}
+function invalidate() {
+  scrollDirty=true;
+  request();
+}
+// In list mode the impressions scroll with their articles. Reuse the same
+// bed and drawing buffer for the visible rows, including on the canvas path.
+function drawPrints(prints, now) {
+  view.axes=basis(1.16,-.08,.055);
+  view.aperture=0;
+  view.journey=[1,.46,0,0];
+  view.beat=[0,5,0,0];
+  view.lineBox=null;
+  for (const [i,{page,eye}] of prints.entries()) {
+    impressions.update(bed,page.dataset.glyph,now,true,false,false,page);
+    view.eye=eye;
+    poseField(view);
+    engine.draw(view,i>0);
+  }
+}
+function render() {
+  frame=0;
+  if (document.hidden || !inView) return;
+  // A resize can arrive before the media query event. Preserve the last
+  // reading position before either one samples the new opening height.
+  if (reduced!==motion.matches) syncMotion();
+  if (!engine) {
+    readJourney(art.clientWidth,innerHeight,narrow.matches);
+    return;
+  }
+  if (sizeDirty || dpr!==Math.min(devicePixelRatio||1,2)) layout();
+  const previous=path?.distance;
+  if (scrollDirty) {
+    path=readJourney(w,height,small);
+    scroll=path.progress;
+    // Keep the opening macro shot out of the navigation and summary.
+    const frameTop=Math.max(0,path.artTop);
+    const frameBottom=Math.max(0,height-path.artTop-h)*(1-smooth(.04,.23,scroll));
+    engine.canvas.style.clipPath=path.leave || !(frameTop+frameBottom) ? '' :
+      'inset('+frameTop+'px 0 '+frameBottom+'px)';
+    scrollDirty=false;
+  }
+  if (!path.visible) return;
+  const now=clock(), calm=motion.matches, dt=Math.min(.15,now-last);
+  const step=path.distance-(previous ?? path.distance);
+  scrollEnergy=calm ? 0 : clamp(scrollEnergy*Math.exp(-5*(now-last))+Math.abs(step)*4);
+  loadOnRim=calm ? 0 : mix(loadOnRim,scrollEnergy,1-Math.exp(-dt*13));
+  last=now;
+  const {page,prints,inList}=path.project;
+  if (!inList || fontDirty) impressions.update(bed,path.mark,now,calm || !path.leave,fontDirty,path.direct,page);
+  const rowsMoving=advanceRows(now,calm);
+  if (fontDirty) { font=specimen(); fontDirty=false; }
+  if (pending && now-wave>=1.43) stamp(pending);
+  // An early scroll can advance the crane, but cannot rewind the intro.
+  intro=Math.max(intro,smooth(0,.24,scroll)*4.1);
+  const seconds=skip || calm || path.leave ? 5 : Math.min(5,Math.max(intro,now-start));
+  const follow=1-Math.exp(-dt*12);
+  const track=mouse.inside && !calm;
+  mouse.dx=calm?0:mix(mouse.dx,track?clamp(2*mouse.x/w-1,-1,1):0,follow);
+  mouse.dy=calm?0:mix(mouse.dy,track?clamp(2*mouse.y/height-1,-1,1):0,follow);
+  mouse.near=calm?0:mix(mouse.near,Number(track),follow);
+  mouse.force=calm?0:mix(mouse.force,Number(mouse.down),1-Math.exp(-dt*29));
+  preview=calm?0:mix(preview,Number(!state && !path.leave && (hoveringFlash || flash.matches(':focus-visible'))),follow);
+  if (preview<.001) preview=0;
+  if (mouse.near<.001) mouse.near=0;
+  while (wakes.length && now-wakes[0].time>.96) wakes.shift();
+  if (track && view && now-wave>.5) trace(now);
+  view=cameraAt(now,seconds);
+  const [,y,r]=view.eye;
+  const offscreen=inList ? !prints.length : y+r*1.4<0 || y-r*1.4>height;
+  engine.canvas.style.visibility=offscreen?'hidden':'';
+  if (offscreen) return;
+  try {
+    if (inList) drawPrints(prints,now);
+    else {
+      poseField(view);
+      engine.draw(view);
+    }
+  }
+  catch (error) {
+    if (engine.basic) throw error;
+    fallback(); return;
+  }
+  art.classList.toggle('over',!path.leave && mouse.inside && !!pick(mouse.x,mouse.y));
+  if (!art.classList.contains('drawn')) {
+    art.classList.add('drawn');
+    flash.hidden=false;
+  }
+  if (calm || inList) return;
+  const moving=seconds<4.1 || now-wave<1.56 || impressions.moving || rowsMoving || loadOnRim>.04 || scrollEnergy>.04 ||
+    mouse.down || wakes.length || preview ||
+    Math.abs(mouse.near-Number(track))>.015;
+  if (moving) request();
+  else timer=setTimeout(request,engine.basic?95:36);
+}
+
+// Once the field leaves the opening, track the same cap ripples without
+// putting a canvas hit target over the links or intercepting touch scrolling.
+document.addEventListener('pointermove',event=>{
+  if (!path?.leave || motion.matches || event.pointerType!=='mouse' || art.contains(event.target)) return;
+  const [x,y,r]=view.eye;
+  if (Math.hypot(event.clientX-x,event.clientY-y)<r*1.44) move(event);
+  else if (mouse.inside) leave();
+},{passive:true});
+document.addEventListener('pointerleave',leave);
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  if (inView) invalidate();
+  else {leave();pause();}
+}).observe(document.body);
+document.addEventListener('visibilitychange',()=>{
+  if (document.hidden) {leave();pause();}
+  else invalidate();
+});
+function resized() {
+  sizeDirty=true;invalidate();
+}
+const observer=new ResizeObserver(resized);
+observer.observe(art);
+observer.observe(document.body);
+addEventListener('resize',resized,{passive:true});
+function typeReady() {fontDirty=true;projects.layout();invalidate();}
+document.fonts.ready.then(typeReady);
+document.fonts.addEventListener('loadingdone',typeReady);
+function syncMotion() {
+  reduced=motion.matches;
+  projects.layout();
+  // Both sticky sections gain or lose height. Stay on the same article,
+  // or preserve the offset from the nearest unaffected section boundary.
+  if (path && (path.project.amount > .5 || path.project.inList) && path.project.index >= 0) {
+    projects.align(path.project.index);
+  } else if (path && path.dark < height) {
+    scrollBy({top:document.querySelector('#now').getBoundingClientRect().top-path.dark,behavior:'instant'});
+  } else if (path && path.start < height*.45) {
+    const offset=document.querySelector('#about').getBoundingClientRect().top-path.start;
+    scrollBy({top:offset,behavior:'instant'});
+  } else if (motion.matches && path?.progress) {
+    scrollTo({top:0,behavior:'instant'});
+  }
+  skip=true; wave=clock()-3; pending=null;
+  wakes.length=0; leave();
+  pause();
+  sizeDirty=scrollDirty=true;
+}
+motion.addEventListener('change',invalidate);
+addEventListener('scroll',()=>{
+  if (scrollY>innerHeight) skip=true;
+  if (touch) leave();
+  invalidate();
+},{passive:true});
+for (const link of document.querySelectorAll('.solid')) {
+  link.addEventListener('pointermove',e=>{
+    if (e.pointerType!=='mouse' || motion.matches) return;
+    const rect=link.getBoundingClientRect();
+    link.style.setProperty('--mx',(e.clientX-rect.left-rect.width/2)*.11+'px');
+    link.style.setProperty('--my',(e.clientY-rect.top-rect.height/2)*.18+'px');
+  });
+  link.addEventListener('pointerleave',()=>{
+    link.style.removeProperty('--mx'); link.style.removeProperty('--my');
+  });
+}
+announce();
+document.documentElement.classList.add('live');
+invalidate();
+const slow=setTimeout(fallback,900);
+import('three').then(T=>{
+  clearTimeout(slow);
+  const next=gpu(T);
+  if (next) {
+    if (!engine) start=clock();
+    output(next);
+  } else fallback();
+}).catch(()=>{clearTimeout(slow); fallback();});
+</script>
+</body>
+</html>

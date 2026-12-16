@@ -1,43 +1,50 @@
-{% extends 'base.html' %}
+{% extends "ports/base.html" %}
 {% load static %}
-
-{% block title %}About Us - BrizZ{% endblock %}
-
-{% block extra_css %}
-    {# This links the special stylesheet just for this page #}
-    <link rel="stylesheet" href="{% static 'css/about.css' %}">
-{% endblock %}
-
-
-{% block content %}
-<div class="about-container">
-    <h1>About BrizZ's Team</h1>
-    <p class="tagline">Crafting refined and powerful Android experiences.</p>
-
-    <p>
-        Welcome to BrizZ, a project dedicated to providing a clean, stable, and highly customizable Android operating system. Our philosophy is rooted in the belief that you should have complete control over your device. We build upon the solid foundation of AOSP or HyperOS, infusing it with thoughtful features and performance enhancements that empower our users without sacrificing the simplicity and speed of stock Android.
-    </p>
-
-    <h2>Meet the Team</h2>
-
-    <div class="team-grid">
-        {# This loop will create a card for each team member in your database #}
-        {% for member in team_members %}
-            <div class="team-member-card">
-                {% if member.avatar %}
-                    <img src="{{ member.avatar.url }}" alt="Avatar for {{ member.name }}">
-                {% else %}
-                    {# Creates a placeholder with the first letter of the name if no avatar is uploaded #}
-                    <img src="https://placehold.co/120x120/4f87f2/FFFFFF?text={{ member.name|first }}" alt="Placeholder avatar">
-                {% endif %}
-                <h3>{{ member.name }}</h3>
-                <p class="role">{{ member.role }}</p>
-            </div>
-        {% empty %}
-            <p style="grid-column: 1 / -1; color: #ccc;">The team is currently undercover. Check back soon!</p>
-        {% endfor %}
+{% block title %}About BrizZ’s Team{% endblock %}
+{% block description %}Who makes BrizZ: a small team in Tashkent porting HyperOS and AOSP to Xiaomi phones.{% endblock %}
+{% block main %}
+<main class="about">
+  <div class="hero">
+    <div class="art">
+      <div class="surface" aria-hidden="true">
+        <canvas class="drawing"></canvas>
+        <canvas class="film" hidden></canvas>
+      </div>
+      <button type="button" class="gesture" hidden aria-describedby="instructions">
+        <span class="cue">
+          <svg viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M7 12 2 17l5 5M2 17h14m35-5 5 5-5 5m5-5H42"/>
+            <circle cx="29" cy="17" r="11"/>
+          </svg>
+          <span class="wide-copy">Drag to orbit</span><span class="compact-copy">Tap to align</span>
+        </span>
+      </button>
+      <span id="instructions" class="sr-only">Drag sideways and release to align the mark. Use the arrow keys to bring each maintainer’s slice forward. Enter or Space repeats the orbit.</span>
+      <span class="sr-only" role="status"></span>
     </div>
-
-</div>
+    <div class="headline">
+      <h1 aria-label="About BrizZ’s Team"><span class="line" aria-hidden="true">About</span> <span class="line" aria-hidden="true">BrizZ’s</span> <span class="line" aria-hidden="true">Team</span></h1>
+    </div>
+  </div>
+  <section class="paper" aria-label="Our story and team">
+    <div class="records">
+      <p class="story">I’m brizz, a computer science student from Tashkent. I’ve been porting HyperOS to ziyi since April 2025.</p>
+      <p class="empty-copy" role="status"{% if page_data.members %} hidden{% endif %}>No team members to show.</p>
+      <div class="rows">
+        {% for m in page_data.members %}
+        <article class="record" id="{{ m.name|slugify }}">
+          <span class="portrait" aria-hidden="true">{% if m.avatar %}<img src="{{ m.avatar }}" alt="">{% else %}{{ m.name|slice:":1"|upper }}{% endif %}</span>
+          <div>
+            <h2>{{ m.name }}</h2>
+            <p class="role">{{ m.role|default:"" }}{% if m.codename %} for <a class="link" href="{% url 'devices:device_detail' m.codename %}">{{ m.codename }}</a>{% endif %}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="channel">We share our builds through <a class="link" href="https://t.me/brezyck">Berloga on Telegram</a>.</p>
+    </div>
+    <div class="impression" aria-hidden="true"><canvas width="960" height="824"></canvas></div>
+  </section>
+</main>
 {% endblock %}
-
+{% block scene_src %}{% static 'ports/about/scene.js' %}{% endblock %}
