@@ -46,3 +46,39 @@ class PageDataTests(TestCase):
         data = page_data(self.client.get('/ports/devices/ziyi/'))
         self.assertEqual(data['device']['codename'], 'ziyi')
         self.assertEqual([b['build_version'] for b in data['builds']], ['3.0.7.0'])
+
+
+class DevicePagesTests(TestCase):
+    def test_list_uses_new_design_and_brand_buttons(self):
+        make_device()
+        make_device(name='Poco F5', codename='marble', brand='POCO')
+        html = self.client.get('/ports/devices/').content.decode()
+        self.assertIn('static/ports/devices/scene.js', html)
+        self.assertIn('data-filter="POCO"', html)
+        self.assertIn('href="/ports/devices/marble/"', html)
+
+    def test_brand_query_still_filters(self):
+        make_device()
+        make_device(name='Poco F5', codename='marble', brand='POCO')
+        data = page_data(self.client.get('/ports/devices/?brand=POCO'))
+        self.assertEqual([d['codename'] for d in data['devices']], ['marble'])
+
+    def test_detail_with_no_builds(self):
+        make_device(name='Redmi Note 13', codename='newdev', brand='Redmi')
+        response = self.client.get('/ports/devices/newdev/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(page_data(response)['builds'], [])
+        html = response.content.decode()
+        self.assertIn('static/ports/device/scene.js', html)
+        self.assertIn('<span class="line" aria-hidden="true">Redmi</span>', html)
+        self.assertIn('<span class="line" aria-hidden="true">Note 13</span>', html)
+
+    def test_blank_links_are_not_rendered(self):
+        d = make_device()
+        Build.objects.create(device=d, android_version='16', build_version='3.0.7.0', size='5 GB',
+                             download_link='https://example.org/a.zip')
+        html = self.client.get('/ports/devices/ziyi/').content.decode()
+        self.assertIn('href="https://example.org/a.zip"', html)
+        self.assertNotIn('>Changelog<', html)
+        self.assertNotIn('href=""', html)
+        self.assertNotIn('href="#"', html)

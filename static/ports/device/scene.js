@@ -25,7 +25,7 @@ BrizZ.scene = data => {
     const actions=[['download_link','Download'],['changelog_link','Changelog'],['install_guide_link','Install guide']];
     builds.forEach((build,i)=>{
       const group=rows[i]?.querySelector('.actions');
-      if(!group) return;
+      if(!group || group.children.length) return; // server already rendered the links
       for(const [field,label] of actions) {
         const href=build[field];
         if(!href || href==='—' || href==='#') continue;

@@ -1,55 +1,62 @@
-{% extends 'base.html' %}
+{% extends "ports/base.html" %}
 {% load static %}
-
-{% block title %}Devices - BrizZ{% endblock %}
-
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/devices.css' %}">
-{% endblock %}
-
-{% block content %}
-<section class="page-container">
-  <h1>Supported Devices</h1>
-  <p class="subtitle">Find your device and download official builds</p>
-
-  <!-- Brand Filter Buttons -->
-  <div class="brand-filters">
-    <a href="?brand=All" class="filter-btn {% if selected_brand == 'All' %}active{% endif %}">All</a>
-    {% for brand in brands %}
-        <a href="?brand={{ brand }}" class="filter-btn {% if selected_brand == brand %}active{% endif %}">{{ brand }}</a>
-    {% endfor %}
-  </div>
-
-  <div class="device-grid">
-    {% for device in devices %}
-      <div class="device-card">
-        <!-- This link will be stretched by CSS to cover the entire card -->
-        <a href="{% url 'devices:device_detail' device.codename %}" class="card-link-overlay"></a>
-
-        <div class="card-image-container">
-            {% if device.image %}
-                <img src="{{ device.image.url }}" alt="{{ device.name }}">
-            {% else %}
-                <img src="{% static 'img/placeholder.png' %}" alt="Placeholder image">
-            {% endif %}
-        </div>
-        <div class="card-content">
-            <h2>{{ device.name }} <span class="codename">({{ device.codename }})</span></h2>
-            <div class="device-info">
-                <p><strong>Maintainer:</strong> {{ device.maintainer|default:"Unknown" }}</p>
-                <p><strong>Version:</strong> {{ device.latest_version|default:"N/A" }}</p>
-                <p><strong>Released:</strong> {{ device.released_date|date:"M d, Y" }}</p>
-                <p><strong>Size:</strong> {{ device.size|default:"N/A" }}</p>
-            </div>
-        </div>
-        <div class="card-footer">
-            <a href="{% url 'devices:device_detail' device.codename %}" class="btn-changelog">Downloads</a>
-        </div>
+{% block title %}Supported devices | BrizZ{% endblock %}
+{% block description %}Xiaomi phones with BrizZ builds: HyperOS and AOSP ROMs, who maintains each one and the latest release.{% endblock %}
+{% block main %}
+<main>
+  <div class="hero">
+    <div class="art">
+      <div class="surface" aria-hidden="true">
+        <canvas class="drawing"></canvas>
+        <canvas class="film" hidden></canvas>
       </div>
-    {% empty %}
-      <p style="color: #ccc; grid-column: 1 / -1; text-align: center;">No devices match the current filter.</p>
-    {% endfor %}
+      <button type="button" class="gesture" hidden aria-describedby="instructions">
+        <span class="cue">
+          <svg viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M7 12 2 17l5 5M2 17h14m35-5 5 5-5 5m5-5H42"/>
+            <circle cx="29" cy="17" r="11"/>
+          </svg>
+          <span class="wide-copy">Press to imprint</span><span class="compact-copy">Tap to switch</span>
+        </span>
+      </button>
+      <span id="instructions" class="sr-only">Press to imprint on a wide screen or tap to switch on a narrow screen. Flick sideways or use the arrow keys to change device.</span>
+      <span class="sr-only" role="status"></span>
+    </div>
+    <div class="headline">
+      <h1 aria-label="Supported devices"><span class="line" aria-hidden="true">Supported</span> <span class="line" aria-hidden="true">devices</span></h1>
+    </div>
   </div>
-</section>
+  <section class="paper" aria-label="Device list">
+    <div class="records">
+      {% if brands|length > 1 %}
+      <div class="filters" role="group" aria-label="Filter by brand">
+        <button class="link" type="button" aria-pressed="{% if selected_brand == 'All' %}true{% else %}false{% endif %}" data-filter="">All</button>
+        {% for brand in brands %}
+        <button class="link" type="button" aria-pressed="{% if selected_brand == brand %}true{% else %}false{% endif %}" data-filter="{{ brand }}">{{ brand }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <p class="empty-copy" role="status"{% if page_data.devices %} hidden{% endif %}>No supported devices match this brand.</p>
+      <div class="rows">
+        {% for d in page_data.devices %}
+        <article class="record" id="{{ d.codename }}">
+          <div class="identity">
+            <div class="thumbnail" aria-hidden="true" data-transfer="profile-{{ d.codename }}"><canvas width="360" height="248"></canvas></div>
+            <h2><a class="title-link" href="{% url 'devices:device_detail' d.codename %}"><span>{{ d.name }}</span></a></h2>
+            <p class="codename"><span class="sr-only">Codename </span>{{ d.codename }}</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Maintainer</dt><dd>{{ d.maintainer|default:"—" }}</dd></div>
+            <div><dt>Latest build</dt><dd>{{ d.latest_version|default:"—" }}</dd></div>
+            <div><dt>Released</dt><dd>{{ d.released_date|default:"—" }}</dd></div>
+            <div><dt>Size</dt><dd>{{ d.size|default:"—" }}</dd></div>
+          </dl>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="impression" aria-hidden="true"><canvas width="960" height="824"></canvas></div>
+  </section>
+</main>
 {% endblock %}
-
+{% block scene_src %}{% static 'ports/devices/scene.js' %}{% endblock %}

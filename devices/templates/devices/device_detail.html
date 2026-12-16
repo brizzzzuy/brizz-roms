@@ -1,87 +1,53 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}{{ device.name }} - Downloads{% endblock %}
-
-{% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/device_details.css' %}">
-{% endblock %}
-
-{% block content %}
-<div class="detail-page-container">
-    <div class="device-title-header">
-        <h1>{{ device.name }} <span class="device-codename-header">{{ device.codename|upper }}</span></h1>
+{% extends "ports/base.html" %}
+{% load static ports_tags %}
+{% block title %}{{ device.name }} builds | BrizZ{% endblock %}
+{% block description %}BrizZ builds for the {{ device.name }} ({{ device.codename }}): versions, sizes, downloads and changelogs.{% endblock %}
+{% block main %}
+<main>
+  <div class="hero">
+    <div class="art">
+      <div class="surface" aria-hidden="true" data-transfer="profile-{{ device.codename }}">
+        <canvas class="drawing"></canvas>
+        <canvas class="film" hidden></canvas>
+      </div>
+      <button type="button" class="gesture" hidden aria-describedby="instructions">
+        <span class="cue">
+          <svg viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M7 12 2 17l5 5M2 17h14m35-5 5 5-5 5m5-5H42"/>
+            <circle cx="29" cy="17" r="11"/>
+          </svg>
+          <span class="wide-copy">Drag to split</span><span class="compact-copy">Tap to split</span>
+        </span>
+      </button>
+      <span id="instructions" class="sr-only">Drag sideways or use the arrow keys to select a build. Press to separate the plates.</span>
+      <span class="sr-only" role="status"></span>
     </div>
-
-    <!-- Build Version Filters (Tabs) -->
-    <div class="build-filters">
-        {% for build in builds %}
-            <a href="#" class="build-filter-btn {% if forloop.first %}active{% endif %}" data-build-id="{{ build.id }}">
-                Android {{ build.android_version }}
-            </a>
+    <div class="headline">
+      <h1 aria-label="{{ device.name }}"><span class="line" aria-hidden="true">{{ device.name|first_word }}</span>{% if device.name|rest_words %} <span class="line" aria-hidden="true">{{ device.name|rest_words }}</span>{% endif %}</h1>
+      <p class="byline"><span>{{ device.codename }}</span>{% if page_data.device.maintainer %}<span>Maintained by {{ page_data.device.maintainer }}</span>{% endif %}</p>
+    </div>
+  </div>
+  <section class="paper" aria-label="Builds for {{ device.name }}">
+    <div class="records">
+      <p class="empty-copy" role="status"{% if page_data.builds %} hidden{% endif %}>No builds are available for this device yet.</p>
+      <div class="rows">
+        {% for b in page_data.builds %}
+        <article class="record" id="{{ b.build_version|slugify }}">
+          <h2><a class="title-link" href="#{{ b.build_version|slugify }}"><span>{{ b.build_version }}</span></a></h2>
+          <dl class="facts">
+            <div><dt>Android</dt><dd>{{ b.android_version|default:"—" }}</dd></div>
+            <div><dt>Build type</dt><dd>{{ b.build_type|default:"—" }}</dd></div>
+            <div><dt>Size</dt><dd>{{ b.size|default:"—" }}</dd></div>
+            <div><dt>Released</dt><dd>{{ b.release_date|default:"—" }}</dd></div>
+            <div><dt>Maintenance</dt><dd>{% if b.is_maintained %}Maintained{% elif b.is_maintained is False %}Ended{% else %}—{% endif %}</dd></div>
+          </dl>
+          <div class="actions">{% if b.download_link %}<a class="solid" href="{{ b.download_link }}" aria-label="Download {{ b.build_version }}"><span>Download</span></a>{% endif %}{% if b.changelog_link %}<a class="link" href="{{ b.changelog_link }}" aria-label="Changelog for {{ b.build_version }}"><span>Changelog</span></a>{% endif %}{% if b.install_guide_link %}<a class="link" href="{{ b.install_guide_link }}" aria-label="Install guide for {{ b.build_version }}"><span>Install guide</span></a>{% endif %}</div>
+        </article>
         {% endfor %}
+      </div>
     </div>
-
-    <!-- Build Details Cards (Only one is visible at a time) -->
-    {% for build in builds %}
-    <div class="build-details-card {% if not forloop.first %}hidden{% endif %}" id="build-card-{{ build.id }}">
-        <div class="build-image-col">
-            {% if device.image %}
-                <img src="{{ device.image.url }}" alt="{{ device.name }}" class="build-device-image">
-            {% else %}
-                <img src="{% static 'img/placeholder.png' %}" alt="Placeholder" class="build-device-image">
-            {% endif %}
-            <h2>{{ device.name }}</h2>
-            <p>({{ device.codename }})</p>
-        </div>
-        <div class="build-info-col">
-            <div class="info-grid">
-                <div><span>Android Version</span>{{ build.android_version }}</div>
-                <div><span>Build Version</span>{{ build.build_version }}</div>
-                <div><span>Date</span>{{ build.release_date|date:"D, M d, Y" }}</div>
-                <div><span>Type</span>{{ build.build_type }}</div>
-                <div><span>Size</span>{{ build.size }}</div>
-                <div><span>Maintained</span>{% if build.is_maintained %}Yes{% else %}No{% endif %}</div>
-            </div>
-            <div class="maintainer-box">
-                {% if device.maintainer_avatar %}
-                    <img src="{{ device.maintainer_avatar.url }}" alt="{{ device.maintainer }}" class="maintainer-avatar">
-                {% else %}
-                    <div class="maintainer-avatar-placeholder">{{ device.maintainer|first|upper }}</div>
-                {% endif %}
-                <div>
-                    <span class="maintainer-label">Maintainer</span>
-                    <span class="maintainer-name">{{ device.maintainer }}</span>
-                </div>
-            </div>
-            <div class="button-grid">
-                {% if build.install_guide_link %}<a href="{{ build.install_guide_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">How to Install</a>{% endif %}
-                {% if build.changelog_link %}<a href="{{ build.changelog_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Changelog</a>{% endif %}
-                <a href="{{ build.download_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download ROM ↗</a>
-            </div>
-        </div>
-    </div>
-    {% endfor %}
-
-    <a href="{% url 'devices:device_list' %}" class="back-link">← Back to All Devices</a>
-</div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const filterButtons = document.querySelectorAll('.build-filter-btn');
-        const buildCards = document.querySelectorAll('.build-details-card');
-
-        filterButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
-                e.preventDefault();
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                this.classList.add('active');
-                const targetBuildId = this.getAttribute('data-build-id');
-                buildCards.forEach(card => {
-                    card.classList.toggle('hidden', card.id !== `build-card-${targetBuildId}`);
-                });
-            });
-        });
-    });
-</script>
+    <div class="impression" aria-hidden="true"><canvas width="960" height="824"></canvas></div>
+  </section>
+</main>
 {% endblock %}
+{% block scene_src %}{% static 'ports/device/scene.js' %}{% endblock %}
