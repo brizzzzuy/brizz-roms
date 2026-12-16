@@ -50,7 +50,7 @@
 }
 
 .build-filter-btn:hover {
-    background-color: rgba(79, 135, 242, 0.15);
+    background-color: var(--accent-soft);
     border-color: var(--accent);
     color: var(--text);
 }
@@ -197,12 +197,14 @@
 }
 
 .button-grid .btn-secondary {
-    background-color: #3d4f7c;
+    background-color: var(--surface-2);
+    border: 1px solid var(--line);
 }
 
 .button-grid .btn-secondary:hover {
-    background-color: #4a5d8f;
-    box-shadow: 0 4px 12px rgba(61, 79, 124, 0.4);
+    background-color: var(--surface);
+    border-color: var(--text-muted);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .button-grid .btn-primary {
