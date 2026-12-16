@@ -24,7 +24,7 @@ mkdir -p "$BACKUP"
 tar -czf "$BACKUP/app.tgz" -C /srv/brizz --exclude=app/venv --exclude=app/media --exclude=app/staticfiles app
 PREV_HEAD=$(as_owner git -C "$APP" rev-parse HEAD)
 echo "$PREV_HEAD" > "$BACKUP/prev-head"
-NGINX_FILES=$(grep -lE "server_name[^;]*brizz\.uz" /etc/nginx/sites-enabled/* 2>/dev/null | xargs -r readlink -f | sort -u || true)
+NGINX_FILES=$(grep -lE "server_name[[:space:]]+([^;]*[[:space:]])?(www\.)?brizz\.uz([[:space:]][^;]*)?;" /etc/nginx/sites-enabled/* 2>/dev/null | xargs -r readlink -f | sort -u || true)
 [ -n "$NGINX_FILES" ] || { echo "No nginx file with server_name brizz.uz found; stopping before any change."; exit 1; }
 for f in $NGINX_FILES; do cp -a "$f" "$BACKUP/$(basename "$f").nginx"; echo "nginx file: $f"; done
 
@@ -52,7 +52,7 @@ say "nginx"
 mkdir -p "$(dirname "$SNIPPET")"
 cp "$APP/deploy/live/brizz-split.conf" "$SNIPPET"
 for f in $NGINX_FILES; do
-  grep -q "include $SNIPPET;" "$f" || sed -i -E "/server_name[^;]*brizz\.uz[^;]*;/a\\    include $SNIPPET;" "$f"
+  grep -q "include $SNIPPET;" "$f" || sed -i -E "/server_name[[:space:]]+([^;]*[[:space:]])?(www\.)?brizz\.uz([[:space:]][^;]*)?;/a\\    include $SNIPPET;" "$f"
 done
 if nginx -t 2>&1; then
   systemctl reload nginx
