@@ -59,3 +59,22 @@ class HomePageTests(TestCase):
                             author=User.objects.create(username='brizz'), content='x')
         html = self.client.get('/ports/').content.decode()
         self.assertIn('href="/ports/blog/flashing-guide-for-ziyi/"', html)
+
+
+class AboutPageTests(TestCase):
+    def test_member_links_device_they_maintain(self):
+        from devices.models import Device
+        TeamMember.objects.create(name='brizz', role='Maintainer')
+        Device.objects.create(name='Xiaomi 13 Lite', codename='ziyi', brand='Xiaomi', maintainer='brizz')
+        response = self.client.get('/ports/about/')
+        html = response.content.decode()
+        self.assertIn('static/ports/about/scene.js', html)
+        self.assertIn('href="/ports/devices/ziyi/"', html)
+        self.assertEqual(page_data(response)['members'][0]['codename'], 'ziyi')
+
+    def test_member_without_device_has_no_link(self):
+        TeamMember.objects.create(name='wannqn', role='Designer')
+        response = self.client.get('/ports/about/')
+        html = response.content.decode()
+        self.assertIn('<p class="role">Designer</p>', html)
+        self.assertIsNone(page_data(response)['members'][0]['codename'])

@@ -175,6 +175,6 @@ BrizZ.scene = data => {
     ctx.restore();
   }
   return {records:members,sweepFrom:-1.88,prepare,build,frame,attend,select,press,drag,tap,release,cancel,cut,
-    label:i=>members[i].name+', '+members[i].role+' for '+members[i].codename,
+    label:i=>[members[i].name,[members[i].role,members[i].codename&&'for '+members[i].codename].filter(Boolean).join(' ')].filter(Boolean).join(', '),
     still:draw,print:(ctx,i)=>draw(ctx,i,true)};
 };

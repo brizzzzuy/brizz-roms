@@ -20,7 +20,11 @@ def home(request):
 
 def about(request):
     team_members = TeamMember.objects.all()
+    # The team page links each person to the device they maintain, matched by name.
+    maintained = {}
+    for d in Device.objects.order_by('name'):
+        maintained.setdefault(d.maintainer, d.codename)
     return render(request, 'core/about.html', {
         'team_members': team_members,
-        'page_data': {'members': [member_dict(m) for m in team_members]},
+        'page_data': {'members': [member_dict(m, maintained.get(m.name)) for m in team_members]},
     })

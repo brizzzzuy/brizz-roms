@@ -21,10 +21,10 @@ def iso(value):
     return value.isoformat() if value else None
 
 
-def member_dict(m):
+def member_dict(m, codename=None):
     return {
         'name': m.name,
         'role': clean(m.role),
-        'codename': None,
+        'codename': codename,
         'avatar': file_url(m.avatar),
     }
