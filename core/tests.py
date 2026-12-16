@@ -32,3 +32,30 @@ class AboutPageDataTests(TestCase):
         self.assertEqual(data['members'], [
             {'name': 'brizz', 'role': 'maintainer', 'codename': None, 'avatar': None},
         ])
+
+
+class HomePageTests(TestCase):
+    def setUp(self):
+        from devices.models import Device
+        Device.objects.create(name='Xiaomi 13 Lite', codename='ziyi', brand='Xiaomi',
+                              maintainer='brizz', latest_version='HyperOS 3.0.7.0', size='N/A')
+
+    def test_uses_new_design_with_db_devices(self):
+        html = self.client.get('/ports/').content.decode()
+        self.assertIn('static/ports/home.js', html)
+        self.assertIn('Xiaomi 13 Lite', html)
+        self.assertIn('HyperOS 3.0.7.0', html)
+        self.assertNotIn('<dt>Size</dt>', html)  # 'N/A' is not shown
+
+    def test_guide_button_falls_back_to_blog_list(self):
+        html = self.client.get('/ports/').content.decode()
+        self.assertIn('href="/ports/blog/"', html)
+        self.assertNotIn('flashing-guide-for-ziyi', html)
+
+    def test_guide_button_links_guide_post(self):
+        from django.contrib.auth.models import User
+        from blog.models import Post
+        Post.objects.create(title='Flashing guide for ziyi', slug='flashing-guide-for-ziyi',
+                            author=User.objects.create(username='brizz'), content='x')
+        html = self.client.get('/ports/').content.decode()
+        self.assertIn('href="/ports/blog/flashing-guide-for-ziyi/"', html)
