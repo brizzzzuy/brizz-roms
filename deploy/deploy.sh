@@ -7,7 +7,7 @@ set -euo pipefail
 
 APP=/srv/brizz/app
 PORTFOLIO=/srv/brizz/portfolio
-BRANCH=${BRANCH:-feat/ports-split}
+BRANCH=${BRANCH:-main}
 
 echo "== portfolio =="
 # Copy the built portfolio folder here first, e.g. from your PC:

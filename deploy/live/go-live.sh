@@ -5,7 +5,7 @@
 set -euo pipefail
 
 REPO=https://github.com/brizzzzuy/brizz-roms.git
-BRANCH=feat/ports-split
+BRANCH=main
 APP=/srv/brizz/app
 PORTFOLIO=/srv/brizz/portfolio
 SNIPPET=/etc/nginx/snippets/brizz-split.conf
